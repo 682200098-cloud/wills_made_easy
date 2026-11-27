@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พินัยกรรมเข้าใจง่าย (Wills Made Easy) — ความรู้เรื่องพินัยกรรม มรดก สิทธิทายาท และสินทรัพย์ดิจิทัล</title>
+    
+    <!-- นำเข้า Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- นำเข้าฟอนต์ตาม Visual Brand Direction: Playfair Display, Prompt และ IBM Plex Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Playfair Display"', '"Prompt"', 'serif'],
+                        heading: ['"Prompt"', 'sans-serif'],
+                        sans: ['"IBM Plex Sans Thai"', '"Prompt"', 'sans-serif'],
+                    },
+                    colors: {
+                        brandNavy: '#0B1B3B',
+                        brandNavyDark: '#061024',
+                        brandSlate: '#2F3E5C',
+                        brandGold: '#D4AF37',
+                        brandGoldLight: '#E5C158',
+                        brandGoldDark: '#C59B27',
+                        brandCream: '#F8F6F0',
+                        brandCharcoal: '#1A1A1A',
+                        brandBorder: '#E5E7EB',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ระบบสีและฟอนต์หลักตาม Visual Brand Direction */
+        :root {
+            --navy-primary: #0B1B3B;
+            --gold-accent: #D4AF37;
+            --cream-bg: #F8F6F0;
+            --slate-secondary: #2F3E5C;
+            --charcoal-text: #1A1A1A;
+            --soft-border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Thai', 'Prompt', sans-serif;
+            background-color: #F8F6F0;
+            color: #1A1A1A;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .font-serif-display {
+            font-family: 'Playfair Display', 'Prompt', serif;
+        }
+
+        /* การไล่เฉดสีทองหรูหราสำหรับตัวอักษรและปุ่ม CTA */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 50%, #B88A1E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold-pill {
+            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #C59B27 100%);
+            color: #0B1B3B;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-gold-pill:hover {
+            background: linear-gradient(135deg, #F0D175 0%, #DFBC46 55%, #CFA532 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold-outline {
+            background: rgba(11, 27, 59, 0.65);
+            border: 1.5px solid #D4AF37;
+            color: #F3DC8B;
+            backdrop-filter: blur(8px);
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold-outline:hover {
+            background: rgba(212, 175, 55, 0.16);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* การ์ดโปร่งแสงขอบทองบางบนพื้นเข้ม */
+        .navy-glass-card {
+            background: linear-gradient(180deg, rgba(47, 62, 92, 0.38) 0%, rgba(11, 27, 59, 0.78) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .navy-glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        /* แอนิเมชันเปลี่ยนหน้า */
+        .page-fade {
+            animation: fadeSlideUp 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ปรับแต่ง Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1B3B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2F3E5C;
+            border-radius: 4px;
+            border: 1px solid #D4AF37;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-brandCream text-brandCharcoal selection:bg-brandGold selection:text-brandNavy">
+
+    <!-- =====================================================================
+         1. STICKY TOP NAVBAR (ถอดแบบโลโก้ตราชั่ง+หนังสือ, เมนู 7 หน้า, ปุ่มค้นหา และ CTA สีทอง)
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-brandNavy/95 backdrop-blur-md text-white border-b border-brandGold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3 gap-3">
+                
+                <!-- โลโก้ตราชั่งสีทองคู่กับหนังสือ "พินัยกรรม เข้าใจง่าย" -->
+                <a href="#/home" class="flex items-center space-x-3 group shrink-0 focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brandGold/25 to-brandNavy border border-brandGold/60 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Inline SVG ตราชั่งความยุติธรรมคู่กับหนังสือเปิด -->
+                        <svg class="w-7 h-7 text-brandGold" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- เสาและคานตราชั่ง -->
+                            <path d="M18 4V25" />
+                            <path d="M8 9H28" />
+                            <circle cx="18" cy="4" r="1.5" fill="#D4AF37" />
+                            <!-- จานชั่งซ้าย -->
+                            <path d="M8 9L4.5 16.5H11.5L8 9Z" />
+                            <path d="M4 16.5C4 18.2 5.8 19.5 8 19.5C10.2 19.5 12 18.2 12 16.5" />
+                            <!-- จานชั่งขวา -->
+                            <path d="M28 9L24.5 16.5H31.5L28 9Z" />
+                            <path d="M24 16.5C24 18.2 25.8 19.5 28 19.5C30.2 19.5 32 18.2 32 16.5" />
+                            <!-- หนังสือเปิดด้านล่าง -->
+                            <path d="M7 28C10.5 26.5 14.5 27 18 29C21.5 27 25.5 26.5 29 28V32C25.5 30.5 21.5 31 18 33C14.5 31 10.5 30.5 7 32V28Z" fill="rgba(212, 175, 55, 0.18)" />
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-heading font-bold text-lg sm:text-xl text-brandGold block tracking-tight">พินัยกรรม</span>
+                        <span class="font-heading font-semibold text-sm sm:text-base text-white block -mt-1">เข้าใจง่าย</span>
+                    </div>
+                </a>
+
+                <!-- เมนูหลัก 7 หน้า (Desktop Navigation) -->
+                <nav id="desktop-nav" class="hidden xl:flex items-center space-x-1" aria-label="เมนูหลัก">
+                    <!-- เรนเดอร์ผ่าน JavaScript -->
+                </nav>
+
+                <!-- ปุ่มค้นหา + ปุ่ม CTA สีทองทรงแคปซูล + ปุ่มเมนูมือถือ -->
+                <div class="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
+                    <!-- ปุ่มค้นหา (Search Modal Trigger) -->
+                    <button type="button" onclick="openSearchModal()" class="w-10 h-10 rounded-full bg-brandSlate/50 hover:bg-brandSlate border border-brandGold/40 flex items-center justify-center text-brandGoldLight hover:text-white transition focus:outline-none focus:ring-2 focus:ring-brandGold" title="ค้นหาความรู้ในเว็บไซต์" aria-label="ค้นหาข้อมูล">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+
+                    <!-- ปุ่ม CTA สีทองด้านขวา "เริ่มเรียนรู้เลย →" -->
+                    <a href="#/law" class="hidden sm:inline-flex items-center space-x-2 px-4 py-2 rounded-full btn-gold-pill font-heading font-semibold text-xs sm:text-sm">
+                        <span>เริ่มเรียนรู้เลย</span>
+                        <span class="w-5 h-5 rounded-full bg-brandNavy text-brandGoldLight flex items-center justify-center">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </span>
+                    </a>
+
+                    <!-- ปุ่มเปิดเมนูมือถือ/แท็บเล็ต -->
+                    <button id="mobile-menu-btn" type="button" class="xl:hidden p-2.5 rounded-xl bg-brandSlate/40 border border-brandGold/30 text-brandGoldLight hover:text-white transition" aria-expanded="false" aria-label="เปิดเมนูนำทาง">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- แถบ Progress Bar แสดงเส้นทางปัจจุบัน -->
+        <div class="w-full h-1 bg-brandNavyDark">
+            <div id="route-progress" class="h-full bg-gradient-to-r from-brandGoldLight via-brandGold to-amber-600 transition-all duration-300" style="width: 14.28%;"></div>
+        </div>
+
+        <!-- เมนูแบบเลื่อนลงสำหรับมือถือ/แท็บเล็ต -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-brandNavy border-t border-brandGold/20 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+            <!-- เรนเดอร์ผ่าน JavaScript -->
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. พื้นที่แสดงเนื้อหาหลักของแต่ละหน้า (Dynamic SPA Container)
+         ===================================================================== -->
+    <main id="app-content" class="flex-grow w-full">
+        <!-- เนื้อหาของแต่ละ Route (#/home, #/law, #/ethics, #/security, #/casestudy, #/quiz, #/about) -->
+    </main>
+
+    <!-- =====================================================================
+         3. FOOTER (ธีม Dark Navy #0B1B3B ขอบทอง พร้อมข้อมูลรายวิชาและผู้จัดทำ)
+         ===================================================================== -->
+    <footer class="bg-brandNavyDark text-slate-300 border-t border-brandGold/30 relative overflow-hidden">
+        <!-- ลวดลายสถาปัตยกรรมเสาคลาสสิกสีทองจางๆ มุมขวาล่างตามภาพต้นแบบ -->
+        <svg class="absolute right-4 bottom-2 w-28 h-28 text-brandGold/15 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="50,12 12,34 88,34" />
+            <rect x="16" y="34" width="68" height="6" />
+            <line x1="25" y1="40" x2="25" y2="78" />
+            <line x1="42" y1="40" x2="42" y2="78" />
+            <line x1="58" y1="40" x2="58" y2="78" />
+            <line x1="75" y1="40" x2="75" y2="78" />
+            <rect x="12" y="78" width="76" height="6" />
+            <rect x="8" y="84" width="84" height="6" />
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
+            <div class="grid md:grid-cols-12 gap-8 items-center pb-8 border-b border-brandGold/20">
+                <div class="md:col-span-6 space-y-2">
+                    <div class="flex items-center space-x-3">
+                        <span class="font-heading font-bold text-xl text-brandGold">พินัยกรรมเข้าใจง่าย</span>
+                        <span class="px-3 py-0.5 rounded-full text-xs bg-brandGold/15 text-brandGoldLight border border-brandGold/40 font-serif-display italic">Wills Made Easy</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        เว็บแอปพลิเคชันเผยแพร่ความรู้เกี่ยวกับพินัยกรรม มรดก สิทธิของทายาท และความท้าทายด้านกฎหมาย จริยธรรม และความปลอดภัยของสินทรัพย์ดิจิทัล
+                    </p>
+                </div>
+
+                <div class="md:col-span-6 md:text-right space-y-1.5">
+                    <p class="text-xs uppercase tracking-wider text-brandGold font-heading font-semibold">รายวิชา กฎหมาย จริยธรรมและการจัดการความปลอดภัยของข้อมูลทางดิจิทัล</p>
+                    <p id="footer-authors" class="text-sm sm:text-base text-white font-heading font-medium">
+                        จัดทำโดย: <span class="text-brandGoldLight">ณรงค์ฤทธิชัย รอดรัศมี</span> และ <span class="text-brandGoldLight">นัทธวัฒน์ คำบรรเทิง</span>
+                    </p>
+                    <p id="footer-duedate" class="text-xs text-slate-400">วันกำหนดส่ง: 26 พฤศจิกายน 2569</p>
+                </div>
+            </div>
+
+            <!-- ลิงก์นำทางด่วนครบทั้ง 7 หน้า -->
+            <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+                <div class="flex flex-wrap gap-x-5 gap-y-2">
+                    <a href="#/home" class="hover:text-brandGold transition">หน้าแรก</a>
+                    <a href="#/law" class="hover:text-brandGold transition">กฎหมายดิจิทัล</a>
+                    <a href="#/ethics" class="hover:text-brandGold transition">จริยธรรมดิจิทัล</a>
+                    <a href="#/security" class="hover:text-brandGold transition">ความปลอดภัยดิจิทัล</a>
+                    <a href="#/casestudy" class="hover:text-brandGold transition">กรณีศึกษา</a>
+                    <a href="#/quiz" class="hover:text-brandGold transition">แบบทดสอบ</a>
+                    <a href="#/about" class="hover:text-brandGold transition">แหล่งอ้างอิงและผู้จัดทำ</a>
+                </div>
+                <div>© 2026 พินัยกรรมเข้าใจง่าย (Wills Made Easy) — เพื่อการศึกษา</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         4. MODAL ค้นหาข้อมูลในเว็บไซต์ (Search Modal)
+         ===================================================================== -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden bg-brandNavyDark/80 backdrop-blur-sm flex items-start justify-center pt-20 px-4">
+        <div class="bg-brandNavy border border-brandGold/50 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden page-fade">
+            <div class="p-4 sm:p-5 border-b border-brandGold/20 flex items-center space-x-3">
+                <svg class="w-5 h-5 text-brandGold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input id="search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="ค้นหาหัวข้อ เช่น พินัยกรรมดิจิทัล, ทายาทโดยธรรม, PDPA, คริปโท, กรณีศึกษา..." class="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base focus:outline-none">
+                <button type="button" onclick="closeSearchModal()" class="px-3 py-1 rounded-full bg-brandSlate/60 text-slate-300 hover:text-white text-xs font-heading">ปิด (ESC)</button>
+            </div>
+            <div id="search-results" class="p-4 sm:p-5 max-h-96 overflow-y-auto space-y-2.5">
+                <!-- ผลลัพธ์การค้นหาจะแสดงที่นี่ -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         5. CUSTOM TOAST NOTIFICATION (แจ้งเตือนแทน alert())
+         ===================================================================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brandNavy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-brandGold flex items-center space-x-3 max-w-sm">
+            <div class="w-8 h-8 rounded-full bg-brandGold/20 text-brandGold flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <p id="toast-message" class="text-sm font-medium">ดำเนินการเรียบร้อยแล้ว</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         6. JAVASCRIPT: DATA, ROUTING, TEMPLATES & INTERACTIONS
+         ===================================================================== -->
+    <script>
+        /**
+         * โครงสร้างเส้นทางบังคับทั้ง 7 หน้า (URL Hash Routes)
+         */
+        const ROUTES = [
+            { path: '#/home', id: 'home', label: 'หน้าแรก', shortLabel: 'หน้าแรก' },
+            { path: '#/law', id: 'law', label: 'กฎหมายดิจิทัล', shortLabel: 'กฎหมายดิจิทัล' },
+            { path: '#/ethics', id: 'ethics', label: 'จริยธรรมดิจิทัล', shortLabel: 'จริยธรรมดิจิทัล' },
+            { path: '#/security', id: 'security', label: 'ความปลอดภัยดิจิทัล', shortLabel: 'ความปลอดภัย' },
+            { path: '#/casestudy', id: 'casestudy', label: 'กรณีศึกษา', shortLabel: 'กรณีศึกษา' },
+            { path: '#/quiz', id: 'quiz', label: 'แบบทดสอบ', shortLabel: 'แบบทดสอบ' },
+            { path: '#/about', id: 'about', label: 'แหล่งอ้างอิงและผู้จัดทำ', shortLabel: 'อ้างอิงและผู้จัดทำ' }
+        ];
+
+        /**
+         * ดัชนีเนื้อหาสำหรับการค้นหาผ่าน Search Modal
+         */
+        const SEARCH_INDEX = [
+            { title: 'พินัยกรรมคืออะไร? และมีกี่ประเภท (5 แบบตามกฎหมาย)', desc: 'เรียนรู้แบบพินัยกรรมธรรมดา เขียนเองทั้งฉบับ เอกสารฝ่ายเมือง เอกสารลับ และพินัยกรรมด้วยวาจา', route: '#/law', tag: 'กฎหมายดิจิทัล' },
+            { title: 'พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ มาตรา 3 (ข้อยกเว้นพินัยกรรม)', desc: 'เหตุใดไฟล์ PDF หรือคลิปวิดีโอพินัยกรรมจึงตกเป็นโมฆะตามกฎหมายไทย', route: '#/law', tag: 'กฎหมายดิจิทัล' },
+            { title: 'ทายาทโดยธรรม 6 ลำดับ และสิทธิของคู่สมรส', desc: 'ลำดับการรับมรดกตาม ป.พ.พ. มาตรา 1629 และมาตรา 1635 เมื่อไม่ได้ทำพินัยกรรม', route: '#/law', tag: 'กฎหมายดิจิทัล' },
+            { title: 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) กับข้อมูลผู้เสียชีวิต', desc: 'การคุ้มครองข้อมูลส่วนบุคคลในเอกสารพินัยกรรมและอำนาจของผู้จัดการมรดก', route: '#/law', tag: 'กฎหมายดิจิทัล' },
+            { title: 'ความเป็นส่วนตัวหลังความตาย (Post-mortem Digital Privacy)', desc: 'เปรียบเทียบทางเลือกทางจริยธรรมในการเข้าถึงแชทส่วนตัวและบัญชีออนไลน์ของผู้วายชนม์', route: '#/ethics', tag: 'จริยธรรมดิจิทัล' },
+            { title: 'ความโปร่งใสและเป็นธรรมในการเปิดเผยสินทรัพย์ดิจิทัลของทายาท', desc: 'วิเคราะห์ปัญหาการปิดบังบัญชีคริปโทฯ และผลทางจริยธรรมและกฎหมาย', route: '#/ethics', tag: 'จริยธรรมดิจิทัล' },
+            { title: 'ความเสี่ยง 4 ข้อและมาตรการป้องกันเอกสารและรหัสผ่านมรดกดิจิทัล', desc: 'การเข้ารหัสไฟล์ Seed Phrase 2FA และการรับมือ 5 ขั้นตอนเมื่อข้อมูลรั่วไหล', route: '#/security', tag: 'ความปลอดภัยดิจิทัล' },
+            { title: 'กรณีศึกษา: พินัยกรรมในไฟล์ PDF กับกระเป๋าเงินดิจิทัลของคุณปู่สมชาย', desc: 'ทดลองตัดสินใจและวิเคราะห์เหตุการณ์จำลองครบทั้ง 3 มิติ', route: '#/casestudy', tag: 'กรณีศึกษา' },
+            { title: 'แบบทดสอบวัดความเข้าใจ 8 ข้อ (พร้อมสถานการณ์จำลอง 3 ข้อ)', desc: 'ทดสอบความรู้พร้อมตรวจคะแนนและคำอธิบายเฉลยละเอียดรายข้อ', route: '#/quiz', tag: 'แบบทดสอบ' },
+            { title: 'แหล่งอ้างอิงทางการ Visual Brand Direction และคณะผู้จัดทำ', desc: 'ณรงค์ฤทธิชัย รอดรัศมี และ นัทธวัฒน์ คำบรรเทิง พร้อมเอกสารอ้างอิง 5 แหล่ง', route: '#/about', tag: 'อ้างอิงและผู้จัดทำ' }
+        ];
+
+        /**
+         * สถานะแอปพลิเคชัน (Application State)
+         */
+        const appState = {
+            ethicsIssue1Tab: 'optionA',
+            ethicsIssue2Tab: 'optionA',
+            caseDecision: null,
+            quizAnswers: {},
+            quizSubmitted: false,
+            authorInfo: {
+                author1: 'ณรงค์ฤทธิชัย รอดรัศมี',
+                author2: 'นัทธวัฒน์ คำบรรเทิง',
+                dueDate: '26 พฤศจิกายน 2569'
+            }
+        };
+
+        // โหลดวันกำหนดส่งที่บันทึกไว้ใน LocalStorage (ถ้ามี)
+        try {
+            const saved = localStorage.getItem('wills_made_easy_meta');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (parsed.dueDate) appState.authorInfo.dueDate = parsed.dueDate;
+            }
+        } catch (e) {}
+
+        /**
+         * ชุดคำถามแบบทดสอบ 8 ข้อ (ครอบคลุม 3 มิติ และมีคำถามสถานการณ์ 3 ข้อ)
+         */
+        const QUIZ_QUESTIONS = [
+            {
+                id: 1,
+                category: 'มิติด้านกฎหมาย (ป.พ.พ. บรรพ 6)',
+                isScenario: false,
+                question: 'หากบุคคลหนึ่งเสียชีวิตโดย "ไม่ได้ทำพินัยกรรมไว้" ทรัพย์มรดกจะตกทอดแก่ทายาทโดยธรรมตามลำดับชั้นในมาตรา 1629 แห่งประมวลกฎหมายแพ่งและพาณิชย์ บุคคลใดจัดอยู่ใน "ลำดับที่ 1" และมีสิทธิรับมรดกก่อนลำดับอื่น?',
+                options: [
+                    'บิดามารดาของผู้ตาย',
+                    'ผู้สืบสันดาน (บุตร หลาน เหลน ลื่อ) ร่วมกับคู่สมรสที่จดทะเบียนถูกต้องตามกฎหมาย',
+                    'พี่น้องร่วมบิดามารดาเดียวกันของผู้ตาย',
+                    'ลุง ป้า น้า อา ของผู้ตาย'
+                ],
+                correctIndex: 1,
+                explanation: 'ถูกต้อง! ตาม ป.พ.พ. มาตรา 1629 ทายาทโดยธรรมลำดับที่ 1 คือ "ผู้สืบสันดาน" (บุตร) และตามมาตรา 1635 คู่สมรสที่จดทะเบียนสมรสถูกต้องตามกฎหมายมีสิทธิรับมรดกเสมือนเป็นทายาทชั้นบุตร'
+            },
+            {
+                id: 2,
+                category: 'มิติด้านกฎหมาย (พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์)',
+                isScenario: false,
+                question: 'เหตุใดการพิมพ์ข้อความพินัยกรรมลงในไฟล์ PDF แล้วแปะรูปภาพลายเซ็นหรือใช้ลายเซ็นอิเล็กทรอนิกส์ (E-Signature) เก็บไว้ในคอมพิวเตอร์โดยไม่ได้พิมพ์ออกมาลงนามต่อหน้าพยาน จึง "ยังไม่มีผลสมบูรณ์เป็นพินัยกรรมตามกฎหมายไทย"?',
+                options: [
+                    'เพราะคอมพิวเตอร์ไม่สามารถเก็บไฟล์ได้นานเกิน 10 ปี',
+                    'เพราะ พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 มาตรา 3 กำหนดข้อยกเว้นไม่ให้นำกฎหมายธุรกรรมอิเล็กทรอนิกส์มาใช้บังคับกับเรื่องครอบครัวและมรดก',
+                    'เพราะพินัยกรรมต้องเขียนด้วยลายมือเท่านั้น ห้ามพิมพ์ด้วยเครื่องพิมพ์ทุกกรณี',
+                    'เพราะลายเซ็นอิเล็กทรอนิกส์ใช้ได้เฉพาะกับหน่วยงานราชการเท่านั้น'
+                ],
+                correctIndex: 1,
+                explanation: 'ถูกต้อง! ตามมาตรา 3 แห่ง พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ฯ มีข้อยกเว้นไม่ใช้บังคับกับธุรกรรมเกี่ยวกับครอบครัวและมรดก การทำพินัยกรรมจึงต้องทำตามแบบใน ป.พ.พ. มาตรา 1656-1660 (เช่น พิมพ์แล้วปรินต์ลงนามจริงต่อหน้าพยานอย่างน้อย 2 คนพร้อมกัน)'
+            },
+            {
+                id: 3,
+                category: 'มิติด้านจริยธรรมดิจิทัล',
+                isScenario: false,
+                question: 'ประเด็น "ความเป็นส่วนตัวดิจิทัลหลังความตาย (Post-mortem Digital Privacy)" สะท้อนถึงความขัดแย้งเชิงจริยธรรมในเรื่องใดมากที่สุด?',
+                options: [
+                    'ความขัดแย้งระหว่างความเร็วอินเทอร์เน็ตของทายาทกับเซิร์ฟเวอร์ของธนาคาร',
+                    'ความขัดแย้งระหว่าง "สิทธิความเป็นส่วนตัวในข้อมูลส่วนบุคคลของผู้เสียชีวิต (เช่น แชทส่วนตัว)" กับ "สิทธิการรับรู้และจัดการทรัพย์สินมรดกของทายาท"',
+                    'ความขัดแย้งระหว่างค่าธรรมเนียมศาลกับค่าทนายความ',
+                    'ความขัดแย้งระหว่างการใช้สมาร์ทโฟนระบบ iOS และ Android'
+                ],
+                correctIndex: 1,
+                explanation: 'ถูกต้อง! ในเชิงจริยธรรมดิจิทัล แม้เจ้าของบัญชีจะเสียชีวิตไปแล้ว แต่ในบัญชีอีเมลหรือโซเชียลมีเดียอาจมีข้อมูลความลับส่วนตัวปะปนอยู่ ทายาทจึงควรเข้าถึงเฉพาะส่วนที่จำเป็นต่อการจัดการทรัพย์สินมรดก (Need-to-Know Access)'
+            },
+            {
+                id: 4,
+                category: 'มิติด้านความปลอดภัยดิจิทัล',
+                isScenario: false,
+                question: 'หากเจ้ามรดกมีสินทรัพย์ดิจิทัลในกระเป๋าเงินคริปโทเคอร์เรนซีแบบส่วนตัว (Self-Custody / Hardware Wallet) แต่ไม่เคยจดบันทึก "Seed Phrase (วลีกู้คืน 12-24 คำ)" หรือวางแผนส่งมอบไว้เลย จะเกิดผลอย่างไรเมื่อเจ้ามรดกเสียชีวิต?',
+                options: [
+                    'ทายาทสามารถนำใบมรณบัตรไปยื่นให้ธนาคารแห่งประเทศไทยกู้คืนรหัสผ่านให้ได้ทันที',
+                    'ระบบบล็อกเชนจะโอนเหรียญทั้งหมดเข้าบัญชีของทายาทโดยอัตโนมัติภายใน 30 วัน',
+                    'สินทรัพย์ดิจิทัลเหล่านั้นจะสูญหายและถูกล็อกตลอดกาล ไม่มีหน่วยงานใดสามารถกู้คืนรหัสผ่านให้ได้',
+                    'ศาลสามารถสั่งให้แฮกเกอร์เจาะระบบบล็อกเชนเพื่อนำเงินออกมาแบ่งทายาทได้'
+                ],
+                correctIndex: 2,
+                explanation: 'ถูกต้อง! กระเป๋าเงินดิจิทัลแบบไร้ตัวกลาง (Self-Custody) ไม่มีระบบ "ลืมรหัสผ่าน" หากไม่มี Seed Phrase หรือ Private Key ก็ไม่มีใครในโลกสามารถเข้าถึงสินทรัพย์นั้นได้'
+            },
+            {
+                id: 5,
+                category: 'มิติด้านความปลอดภัยดิจิทัล',
+                isScenario: false,
+                question: 'ข้อใดคือแนวทางป้องกัน "การปลอมแปลงหรือแอบแก้ไขไฟล์ร่างพินัยกรรมดิจิทัล" ก่อนนำไปจัดพิมพ์เป็นเอกสารฉบับจริงได้อย่างมีประสิทธิภาพสูงสุด?',
+                options: [
+                    'ส่งไฟล์ร่างพินัยกรรมลงในกลุ่มไลน์ครอบครัวทุกคนเพื่อช่วยกันตรวจทาน',
+                    'เข้ารหัสไฟล์ (Encryption) ตั้งรหัสผ่านแข็งแรง บันทึกค่า Hash/Timestamp เพื่อยืนยันความถูกต้อง และพิมพ์ฉบับจริงลงนามต่อหน้าพยานเพื่อเก็บในที่ปลอดภัย',
+                    'ตั้งชื่อไฟล์ว่า "ห้ามแก้ไขเด็ดขาด.docx" แล้วเก็บไว้หน้า Desktop',
+                    'อัปโหลดไฟล์พินัยกรรมขึ้น Google Drive แบบเปิดสาธารณะเพื่อให้ทนายเปิดดูง่าย'
+                ],
+                correctIndex: 1,
+                explanation: 'ถูกต้อง! การเข้ารหัสไฟล์ช่วยป้องกันการเปิดอ่าน/แก้ไขโดยไม่ได้รับอนุญาต การใช้ค่า Hash หรือ Timestamp ช่วยพิสูจน์ได้ว่าเอกสารไม่ถูกดัดแปลง และการลงนามในเอกสารกระดาษจริงต่อหน้าพยานตามกฎหมายจะทำให้พินัยกรรมมีผลบังคับใช้สมบูรณ์'
+            },
+            {
+                id: 6,
+                category: 'คำถามสถานการณ์จำลอง (ข้อที่ 1/3)',
+                isScenario: true,
+                question: '[สถานการณ์] ก่อนเสียชีวิตด้วยโรคชรา คุณตาได้อัดคลิปวิดีโอด้วยโทรศัพท์มือถือพูดสั่งเสียชัดเจนว่า "ขอยกที่ดินแปลงนี้ให้หลานชายคนโตเพียงผู้เดียว" โดยขณะอัดคลิปคุณตานอนพักรักษาตัวอยู่ที่บ้านตามปกติ ไม่ได้อยู่ในภาวะฉุกเฉินใกล้เสียชีวิตกะทันหัน คลิปวิดีโอนี้มีผลเป็นพินัยกรรมตามกฎหมายหรือไม่?',
+                options: [
+                    'มีผลสมบูรณ์ทันที เพราะเห็นหน้าและได้ยินเสียงของคุณตาชัดเจน',
+                    'ไม่มีผลเป็นพินัยกรรมตามกฎหมาย เพราะการทำพินัยกรรมด้วยวาจาทำได้เฉพาะ "พฤติการณ์พิเศษ" (เช่น ตกอยู่ในอันตรายใกล้ความตาย) ต่อหน้าพยานอย่างน้อย 2 คนพร้อมกันเท่านั้น',
+                    'มีผลสมบูรณ์หากหลานชายนำคลิปไปโพสต์ลงโซเชียลมีเดียภายใน 7 วัน',
+                    'มีผลสมบูรณ์ครึ่งหนึ่ง อีกครึ่งหนึ่งต้องแบ่งให้ทายาทคนอื่น'
+                ],
+                correctIndex: 1,
+                explanation: 'ถูกต้อง! ตาม ป.พ.พ. มาตรา 1663 พินัยกรรมทำด้วยวาจาจะทำได้เฉพาะเมื่อมีพฤติการณ์พิเศษที่บุคคลไม่สามารถทำพินัยกรรมตามแบบอื่นได้ และต้องแสดงเจตนาต่อหน้าพยานอย่างน้อย 2 คนพร้อมกัน จากนั้นพยานต้องรีบไปแจ้งต่อนายอำเภอโดยเร็ว'
+            },
+            {
+                id: 7,
+                category: 'คำถามสถานการณ์จำลอง (ข้อที่ 2/3)',
+                isScenario: true,
+                question: '[สถานการณ์] นายเอกได้รับโทรศัพท์จากบุคคลที่อ้างตัวว่าเป็น "เจ้าหน้าที่ศูนย์บริการพินัยกรรมออนไลน์แห่งชาติ" แจ้งว่ามีชื่อนายเอกเป็นผู้รับมรดก 5 ล้านบาท แต่ต้องคลิกลิงก์เพื่อกรอกเลขบัตรประชาชน 13 หลัก รหัสผ่านแอปธนาคาร และรหัส OTP เพื่อยืนยันสิทธิ์รับมรดก นายเอกควรปฏิบัติอย่างไร?',
+                options: [
+                    'รีบกรอกข้อมูลทันทีเพราะกลัวเสียสิทธิ์รับมรดก 5 ล้านบาท',
+                    'วางสายทันที ไม่คลิกลิงก์และไม่ให้ข้อมูลส่วนตัว เพราะเป็นกลลวงฟิชชิ่ง (Phishing) ของมิจฉาชีพ หน่วยงานรัฐหรือศาลไม่มีนโยบายโทรขอรหัสผ่านหรือ OTP เพื่อโอนมรดก',
+                    'ขอเลขบัญชีของเจ้าหน้าที่แล้วโอนค่าธรรมเนียมไปให้ก่อน',
+                    'ส่งรูปถ่ายบัตรประชาชนไปให้เจ้าหน้าที่ทางแชทเพื่อยืนยันตัวตน'
+                ],
+                correctIndex: 1,
+                explanation: 'ถูกต้อง! นี่คือภัยคุกคามทางไซเบอร์รูปแบบ Phishing / Social Engineering ที่อาศัยเรื่องมรดกมาล่อลวง การจัดการมรดกตามกฎหมายต้องดำเนินการผ่านกระบวนการศาล ทนายความ หรือสถาบันการเงินด้วยเอกสารตัวจริงเท่านั้น'
+            },
+            {
+                id: 8,
+                category: 'คำถามสถานการณ์จำลอง (ข้อที่ 3/3)',
+                isScenario: true,
+                question: '[สถานการณ์] หลังคุณพ่อเสียชีวิต ลูกชายคนกลางพบสมุดจดรหัสผ่านบัญชีคริปโทเคอร์เรนซีของคุณพ่อมูลค่า 2 ล้านบาทอยู่ในลิ้นชัก แต่ในพินัยกรรมฉบับกระดาษไม่ได้ระบุเรื่องบัญชีคริปโทฯ ไว้ ลูกชายคนกลางจึงแอบโอนเหรียญทั้งหมดเข้ากระเป๋าส่วนตัวโดยไม่บอกพี่น้องคนอื่น การกระทำนี้ผิดหลักการใด?',
+                options: [
+                    'ไม่ผิดอะไรเลย เพราะใครเจอรหัสผ่านก่อนย่อมเป็นเจ้าของสินทรัพย์ดิจิทัลนั้น',
+                    'ผิดทั้งหลักกฎหมาย (ทรัพย์สินที่ไม่ได้ระบุในพินัยกรรมต้องนำมาแบ่งปันแก่ทายาทโดยธรรมทุกคน การยักยอกปิดบังอาจถูกกำจัดมิให้รับมรดกตาม ป.พ.พ. มาตรา 1605) และผิดหลักจริยธรรมด้านความซื่อสัตย์และเป็นธรรม',
+                    'ผิดเฉพาะกฎระเบียบของเว็บไซต์เทรดคริปโทฯ เท่านั้น ไม่เกี่ยวกับกฎหมายมรดก',
+                    'ถูกต้องตามหลักความปลอดภัยไซเบอร์ เพราะเป็นการย้ายเงินไปเก็บในที่ปลอดภัย'
+                ],
+                correctIndex: 1,
+                explanation: 'ถูกต้อง! สินทรัพย์ดิจิทัลที่มีมูลค่าถือเป็น "ทรัพย์มรดก" อย่างหนึ่ง เมื่อไม่ได้ระบุยกให้ใครในพินัยกรรม ย่อมต้องตกเป็นกองมรดกแบ่งแก่ทายาทโดยธรรมตามกฎหมาย นอกจากนี้ ป.พ.พ. มาตรา 1605 บัญญัติว่าทายาทที่ยักย้ายหรือปิดบังทรัพย์มรดกเท่าส่วนที่ตนจะได้หรือมากกว่านั้น ต้องถูกกำจัดมิให้รับมรดกเลย'
+            }
+        ];
+
+        /**
+         * Helper: เส้นคั่นคลื่นสีทองเรืองแสง (Golden Wave Curve SVG Divider) ตามภาพต้นแบบ
+         */
+        function getGoldenWaveNavyToCream() {
+            return `
+            <div class="relative w-full overflow-hidden leading-none bg-brandNavy -mb-px">
+                <svg class="relative block w-full h-14 sm:h-20" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                    <!-- พื้นหลังสีครีมด้านล่างคลื่น -->
+                    <path d="M0,45 C360,105 920,-15 1440,55 L1440,100 L0,100 Z" fill="#F8F6F0"></path>
+                    <!-- เส้นขอบสีทองเรืองแสงบางๆ ตามแนวคลื่น -->
+                    <path d="M0,45 C360,105 920,-15 1440,55" fill="none" stroke="url(#goldWaveGrad1)" stroke-width="3.5"></path>
+                    <defs>
+                        <linearGradient id="goldWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#C59B27" stop-opacity="0.4" />
+                            <stop offset="50%" stop-color="#F3DC8B" stop-opacity="1" />
+                            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.5" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            `;
+        }
+
+        function getGoldenWaveCreamToNavy() {
+            return `
+            <div class="relative w-full overflow-hidden leading-none bg-brandCream -mb-px">
+                <svg class="relative block w-full h-14 sm:h-20" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                    <!-- พื้นหลังสีกรมท่าด้านล่างคลื่น -->
+                    <path d="M0,30 C480,-20 960,95 1440,35 L1440,100 L0,100 Z" fill="#0B1B3B"></path>
+                    <!-- เส้นขอบสีทองเรืองแสงบางๆ ตามแนวคลื่น -->
+                    <path d="M0,30 C480,-20 960,95 1440,35" fill="none" stroke="url(#goldWaveGrad2)" stroke-width="3.5"></path>
+                    <defs>
+                        <linearGradient id="goldWaveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.5" />
+                            <stop offset="50%" stop-color="#F3DC8B" stop-opacity="1" />
+                            <stop offset="100%" stop-color="#C59B27" stop-opacity="0.4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 1. หน้าแรก (#/home) — ถอดแบบ Visual Layout จากภาพต้นแบบอย่างครบถ้วน
+         * =====================================================================
+         */
+        function renderHomePage() {
+            return `
+            <div class="page-fade">
+                <!-- ===========================================================
+                     ZONE A: HERO SECTION & 4 FEATURE HIGHLIGHTS (พื้นหลัง Navy #0B1B3B)
+                     =========================================================== -->
+                <section class="relative bg-gradient-to-br from-brandNavyDark via-brandNavy to-[#132954] text-white pt-10 pb-14 sm:pt-14 sm:pb-16 overflow-hidden">
+                    <!-- แสงเรืองรองสีทองนุ่มนวลในพื้นหลัง -->
+                    <div class="absolute top-10 right-1/4 w-96 h-96 bg-brandGold/15 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-10 w-80 h-80 bg-brandSlate/30 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                        <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                            
+                            <!-- คอลัมน์ซ้าย: หัวข้อใหญ่ คำโปรย คำอธิบาย กลุ่มเป้าหมาย และปุ่ม CTA -->
+                            <div class="lg:col-span-6 space-y-5">
+                                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brandSlate/50 border border-brandGold/40 text-brandGoldLight text-xs sm:text-sm font-medium">
+                                    <span class="w-2 h-2 rounded-full bg-brandGold animate-pulse"></span>
+                                    <span>ประเด็นหลัก: พินัยกรรม มรดก สิทธิทายาท และสินทรัพย์ดิจิทัล</span>
+                                </div>
+
+                                <div class="space-y-1">
+                                    <h1 class="font-heading font-bold text-4xl sm:text-5xl lg:text-[54px] text-white leading-tight tracking-tight">
+                                        เรียนรู้พินัยกรรม
+                                    </h1>
+                                    <div class="font-heading font-bold text-4xl sm:text-5xl lg:text-[54px] text-gold-gradient leading-tight tracking-tight">
+                                        เข้าใจง่าย
+                                    </div>
+                                </div>
+
+                                <p class="font-heading font-medium text-lg sm:text-xl text-brandGoldLight/95">
+                                    “วางแผนวันนี้... เพื่อคนที่คุณรักในวันข้างหน้า”
+                                </p>
+
+                                <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-xl">
+                                    ให้ความรู้เกี่ยวกับพินัยกรรม มรดก และสิทธิของทายาท อย่างครบถ้วน เข้าใจง่าย พร้อมแนวทางด้านกฎหมาย จริยธรรม และความปลอดภัยของข้อมูลและสินทรัพย์ดิจิทัล
+                                </p>
+
+                                <!-- ปุ่ม CTA คู่ (ปุ่มสีทอง "เริ่มเรียนรู้เลย →" และปุ่มขอบทอง "ดูกรณีศึกษา →") -->
+                                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                                    <a href="#/law" class="inline-flex items-center space-x-3 px-6 py-3.5 rounded-full btn-gold-pill font-heading font-bold text-sm sm:text-base">
+                                        <span>เริ่มเรียนรู้เลย</span>
+                                        <span class="w-6 h-6 rounded-full bg-brandNavy text-brandGoldLight flex items-center justify-center">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </span>
+                                    </a>
+
+                                    <a href="#/casestudy" class="inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full btn-gold-outline font-heading font-semibold text-sm sm:text-base">
+                                        <span>ดูกรณีศึกษา</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- คอลัมน์ขวา: ภาพกราฟิกบรรยากาศ Last Will and Testament, ปากกาหมึกซึม, ตราชั่งทอง และโมเดลบ้าน -->
+                            <div class="lg:col-span-6">
+                                <div class="relative rounded-3xl overflow-hidden border border-brandGold/40 shadow-2xl bg-brandNavyDark">
+                                    <!-- ภาพพื้นหลังโต๊ะทำงานและเอกสารพินัยกรรม พร้อม Fallback -->
+                                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80" 
+                                         onerror="this.onerror=null; this.src='https://placehold.co/900x600/0B1B3B/D4AF37?text=Last+Will+and+Testament';" 
+                                         alt="บรรยากาศเอกสารพินัยกรรม ตราชั่งความยุติธรรม และโมเดลบ้าน" 
+                                         class="w-full h-72 sm:h-96 object-cover opacity-65 mix-blend-luminosity">
+                                    
+                                    <!-- เลเยอร์ไล่เฉด Navy & Gold ทับภาพให้กลมกลืนกับพื้นหลัง -->
+                                    <div class="absolute inset-0 bg-gradient-to-tr from-brandNavy via-brandNavy/60 to-transparent"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-brandNavy via-transparent to-brandNavy/40"></div>
+
+                                    <!-- องค์ประกอบเวกเตอร์สัญลักษณ์ตรงกลาง (เอกสาร Last Will, ปากกาหมึกซึม, ตราชั่ง, โมเดลบ้าน) -->
+                                    <div class="absolute inset-0 p-6 sm:p-8 flex flex-col justify-between">
+                                        <div class="flex justify-between items-start">
+                                            <span class="px-3 py-1 rounded-full bg-brandNavy/85 border border-brandGold/50 text-brandGoldLight text-xs font-serif-display italic">
+                                                Wills Made Easy • Legal & Digital Guide
+                                            </span>
+                                            <!-- ไอคอนโมเดลบ้านและตราชั่งสีทอง -->
+                                            <div class="flex items-center space-x-2 bg-brandNavy/85 border border-brandGold/40 px-3 py-1.5 rounded-2xl">
+                                                <svg class="w-5 h-5 text-brandGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                                                </svg>
+                                                <span class="text-xs text-slate-200 font-heading">ทรัพย์สิน & ครอบครัว</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- การ์ดจำลองเอกสาร LAST WILL AND TESTAMENT สีครีมทอง -->
+                                        <div class="max-w-md mx-auto w-full bg-brandCream/95 text-brandCharcoal rounded-2xl p-5 shadow-2xl border-2 border-brandGold/70 transform -rotate-1">
+                                            <div class="flex items-center justify-between border-b border-amber-300/70 pb-2.5 mb-2.5">
+                                                <div>
+                                                    <p class="font-serif-display font-bold text-sm sm:text-base tracking-wider text-brandNavy">LAST WILL AND TESTAMENT</p>
+                                                    <p class="text-[11px] text-slate-600">หนังสือแสดงเจตนากำหนดการเผื่อตาย (พินัยกรรม)</p>
+                                                </div>
+                                                <svg class="w-7 h-7 text-brandGoldDark shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                                </svg>
+                                            </div>
+                                            <p class="text-xs text-slate-700 leading-relaxed">
+                                                “ข้าพเจ้าขอแสดงเจตนาจัดสรรทรัพย์มรดก ทั้งสังหาริมทรัพย์ อสังหาริมทรัพย์ และสินทรัพย์ดิจิทัลให้แก่ทายาทโดยชอบธรรม...”
+                                            </p>
+                                            <div class="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                                                <span>ลงนามต่อหน้าพยาน 2 คน (ป.พ.พ. ม.1656)</span>
+                                                <span class="font-semibold text-brandNavy">ถูกต้องตามกฎหมาย ✓</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- =======================================================
+                             4 FEATURE HIGHLIGHTS (แถวการ์ด 4 คอลัมน์พื้นหลังกรมท่าขอบบาง ไอคอนเส้นสีทอง)
+                             ======================================================= -->
+                        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                            <!-- Feature 1 -->
+                            <div class="navy-glass-card rounded-2xl p-5 sm:p-6 text-center space-y-2.5">
+                                <div class="w-12 h-12 mx-auto rounded-xl bg-brandGold/15 border border-brandGold/40 flex items-center justify-center text-brandGold">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                    </svg>
+                                </div>
+                                <h2 class="font-heading font-bold text-base sm:text-lg text-brandGoldLight">เข้าใจง่าย</h2>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">อธิบายด้วยภาษาที่เข้าใจได้ แม้ไม่มีพื้นฐานกฎหมาย</p>
+                            </div>
+
+                            <!-- Feature 2 -->
+                            <div class="navy-glass-card rounded-2xl p-5 sm:p-6 text-center space-y-2.5">
+                                <div class="w-12 h-12 mx-auto rounded-xl bg-brandGold/15 border border-brandGold/40 flex items-center justify-center text-brandGold">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                                    </svg>
+                                </div>
+                                <h2 class="font-heading font-bold text-base sm:text-lg text-brandGoldLight">ครบถ้วน</h2>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">ครอบคลุมทั้งพินัยกรรม มรดก และสิทธิของทายาท</p>
+                            </div>
+
+                            <!-- Feature 3 -->
+                            <div class="navy-glass-card rounded-2xl p-5 sm:p-6 text-center space-y-2.5">
+                                <div class="w-12 h-12 mx-auto rounded-xl bg-brandGold/15 border border-brandGold/40 flex items-center justify-center text-brandGold">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                </div>
+                                <h2 class="font-heading font-bold text-base sm:text-lg text-brandGoldLight">น่าเชื่อถือ</h2>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">อ้างอิงจากกฎหมายจริง และหลักความปลอดภัยดิจิทัล</p>
+                            </div>
+
+                            <!-- Feature 4 -->
+                            <div class="navy-glass-card rounded-2xl p-5 sm:p-6 text-center space-y-2.5">
+                                <div class="w-12 h-12 mx-auto rounded-xl bg-brandGold/15 border border-brandGold/40 flex items-center justify-center text-brandGold">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <h2 class="font-heading font-bold text-base sm:text-lg text-brandGoldLight">เข้าถึงได้ทุกที่</h2>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">เรียนรู้ได้ทุกเวลา บนทุกอุปกรณ์</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- เส้นคลื่นสีทองคั่นระหว่าง Navy -> Cream -->
+                ${getGoldenWaveNavyToCream()}
+
+                <!-- ===========================================================
+                     ZONE B: โซนพื้นหลังสีครีม (#F8F6F0) — เรื่องสำคัญที่คุณควรรู้ + กลุ่มเป้าหมาย & การนำไปใช้
+                     =========================================================== -->
+                <section class="bg-brandCream py-10 sm:py-14">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                        
+                        <!-- Section "เรื่องสำคัญที่คุณควรรู้" (3 การ์ดมีภาพประกอบ ป้ายแท็กสีทอง ปุ่มลูกศรวงกลมสีทอง) -->
+                        <div class="space-y-6">
+                            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                                <div>
+                                    <h2 class="font-heading font-bold text-2xl sm:text-3xl text-brandCharcoal">เรื่องสำคัญที่คุณควรรู้</h2>
+                                    <p class="text-slate-600 text-sm sm:text-base mt-1">ทำความเข้าใจเรื่องพินัยกรรม มรดก และสิทธิของทายาทในแบบที่ง่ายขึ้น</p>
+                                </div>
+                                <a href="#/law" class="inline-flex items-center space-x-1.5 font-heading font-semibold text-sm text-brandGoldDark hover:text-brandNavy transition self-start sm:self-auto">
+                                    <span>ดูทั้งหมด</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                </a>
+                            </div>
+
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <!-- การ์ดที่ 1: พินัยกรรม -->
+                                <a href="#/law" class="group relative rounded-3xl overflow-hidden bg-brandNavy shadow-lg border border-brandGold/30 flex flex-col justify-end min-h-[270px] hover:-translate-y-1.5 transition-all duration-300">
+                                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80" 
+                                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/0B1B3B/D4AF37?text=Will+Types';" 
+                                         alt="พินัยกรรมคืออะไร และมีกี่ประเภท" 
+                                         class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-brandNavy via-brandNavy/75 to-transparent"></div>
+                                    
+                                    <div class="relative z-10 p-6 flex items-end justify-between gap-4">
+                                        <div class="space-y-2">
+                                            <span class="inline-block px-3 py-0.5 rounded-full bg-brandGold text-brandNavy font-heading font-bold text-xs">พินัยกรรม</span>
+                                            <h3 class="font-heading font-bold text-lg sm:text-xl text-white leading-snug">
+                                                พินัยกรรมคืออะไร?<br><span class="text-slate-200 font-normal text-sm sm:text-base">และมีกี่ประเภท? (รวมข้อจำกัดพินัยกรรมดิจิทัล)</span>
+                                            </h3>
+                                        </div>
+                                        <span class="w-10 h-10 rounded-full bg-brandGold text-brandNavy flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </a>
+
+                                <!-- การ์ดที่ 2: มรดก -->
+                                <a href="#/law" class="group relative rounded-3xl overflow-hidden bg-brandNavy shadow-lg border border-brandGold/30 flex flex-col justify-end min-h-[270px] hover:-translate-y-1.5 transition-all duration-300">
+                                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" 
+                                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/0B1B3B/D4AF37?text=Inheritance';" 
+                                         alt="มรดกคืออะไร ใครมีสิทธิได้รับบ้าง" 
+                                         class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-brandNavy via-brandNavy/75 to-transparent"></div>
+                                    
+                                    <div class="relative z-10 p-6 flex items-end justify-between gap-4">
+                                        <div class="space-y-2">
+                                            <span class="inline-block px-3 py-0.5 rounded-full bg-brandGold text-brandNavy font-heading font-bold text-xs">มรดก</span>
+                                            <h3 class="font-heading font-bold text-lg sm:text-xl text-white leading-snug">
+                                                มรดกคืออะไร?<br><span class="text-slate-200 font-normal text-sm sm:text-base">ใครมีสิทธิได้รับบ้าง? (ทรัพย์สินทั่วไป & ดิจิทัล)</span>
+                                            </h3>
+                                        </div>
+                                        <span class="w-10 h-10 rounded-full bg-brandGold text-brandNavy flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </a>
+
+                                <!-- การ์ดที่ 3: สิทธิทายาท -->
+                                <a href="#/ethics" class="group relative rounded-3xl overflow-hidden bg-brandNavy shadow-lg border border-brandGold/30 flex flex-col justify-end min-h-[270px] hover:-translate-y-1.5 transition-all duration-300">
+                                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=800&q=80" 
+                                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/0B1B3B/D4AF37?text=Heir+Rights';" 
+                                         alt="สิทธิของทายาท มีอะไรบ้าง" 
+                                         class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-brandNavy via-brandNavy/75 to-transparent"></div>
+                                    
+                                    <div class="relative z-10 p-6 flex items-end justify-between gap-4">
+                                        <div class="space-y-2">
+                                            <span class="inline-block px-3 py-0.5 rounded-full bg-brandGold text-brandNavy font-heading font-bold text-xs">สิทธิทายาท</span>
+                                            <h3 class="font-heading font-bold text-lg sm:text-xl text-white leading-snug">
+                                                สิทธิของทายาท<br><span class="text-slate-200 font-normal text-sm sm:text-base">มีอะไรบ้าง? (ส่วนแบ่ง ผู้จัดการมรดก & บัญชีออนไลน์)</span>
+                                            </h3>
+                                        </div>
+                                        <span class="w-10 h-10 rounded-full bg-brandGold text-brandNavy flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มเป้าหมาย และ ผู้อ่านจะนำความรู้ไปใช้อย่างไร (ครบถ้วนตามข้อกำหนดใบงานหน้าแรก) -->
+                        <div class="grid lg:grid-cols-12 gap-6">
+                            <!-- กล่องกลุ่มเป้าหมาย -->
+                            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-brandBorder shadow-sm space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-xl bg-brandNavy text-brandGold flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-heading font-semibold text-brandGoldDark uppercase">Target Audience</span>
+                                        <h3 class="font-heading font-bold text-xl text-brandNavy">กลุ่มเป้าหมายของเว็บไซต์</h3>
+                                    </div>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-3.5 pt-1">
+                                    <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/70">
+                                        <h4 class="font-heading font-bold text-sm text-brandNavy">1. ประชาชนทั่วไป / หัวหน้าครอบครัว</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">ผู้ที่ต้องการวางแผนจัดสรรทรัพย์สินให้คนในครอบครัวอย่างเป็นธรรมและไม่เกิดข้อพิพาท</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/70">
+                                        <h4 class="font-heading font-bold text-sm text-brandNavy">2. ผู้สูงอายุ</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">ผู้ที่ต้องการทำพินัยกรรมให้ถูกต้องตามแบบกฎหมายไทย ไม่ตกเป็นโมฆะและไม่ถูกหลอกลวง</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/70">
+                                        <h4 class="font-heading font-bold text-sm text-brandNavy">3. ทายาทและคนรุ่นใหม่ที่มีทรัพย์สินดิจิทัล</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">ผู้ถือครองบัญชีคริปโทฯ หุ้นออนไลน์ หรือบัญชีโซเชียลมีเดียที่ต้องการส่งมอบรหัสอย่างปลอดภัย</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/70">
+                                        <h4 class="font-heading font-bold text-sm text-brandNavy">4. นักเรียน นักศึกษา และผู้สนใจ</h4>
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">ผู้ศึกษาด้านกฎหมายมรดก จริยธรรมดิจิทัล และความปลอดภัยของข้อมูลส่วนบุคคล</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- กล่องผู้อ่านจะนำความรู้ไปใช้อย่างไร -->
+                            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-brandBorder shadow-sm space-y-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-xl bg-brandGold text-brandNavy flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-heading font-semibold text-brandGoldDark uppercase">Practical Application</span>
+                                        <h3 class="font-heading font-bold text-xl text-brandNavy">ผู้อ่านจะนำความรู้ไปใช้อย่างไร?</h3>
+                                    </div>
+                                </div>
+                                <ul class="space-y-3 pt-1 text-sm text-slate-700">
+                                    <li class="flex items-start space-x-3 p-3 rounded-2xl bg-brandCream border border-amber-200/60">
+                                        <span class="w-6 h-6 rounded-full bg-brandNavy text-brandGold text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                        <span><strong>จัดทำพินัยกรรมได้ถูกต้องตามกฎหมาย:</strong> เลือกใช้แบบพินัยกรรมที่เหมาะสม (เช่น พิมพ์แล้วลงนามต่อหน้าพยาน 2 คน) และไม่หลงเชื่อว่าไฟล์ PDF หรือคลิปมือถือใช้แทนพินัยกรรมได้</span>
+                                    </li>
+                                    <li class="flex items-start space-x-3 p-3 rounded-2xl bg-brandCream border border-amber-200/60">
+                                        <span class="w-6 h-6 rounded-full bg-brandNavy text-brandGold text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                        <span><strong>รักษาสิทธิและเคารพจริยธรรมทายาท:</strong> เข้าใจลำดับทายาทโดยธรรม 6 ลำดับ และรู้จักหลักการเข้าถึงบัญชีผู้เสียชีวิตอย่างเหมาะสมโดยไม่ละเมิดความเป็นส่วนตัว</span>
+                                    </li>
+                                    <li class="flex items-start space-x-3 p-3 rounded-2xl bg-brandCream border border-amber-200/60">
+                                        <span class="w-6 h-6 rounded-full bg-brandNavy text-brandGold text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                        <span><strong>ปกป้องเอกสารและสินทรัพย์ดิจิทัล:</strong> เข้ารหัสไฟล์ร่างพินัยกรรม จัดเก็บ Seed Phrase อย่างปลอดภัย และรู้ทันมิจฉาชีพออนไลน์ที่แอบอ้างเรื่องมรดก</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- เส้นคลื่นสีทองคั่นระหว่าง Cream -> Navy -->
+                ${getGoldenWaveCreamToNavy()}
+
+                <!-- ===========================================================
+                     ZONE C: ขั้นตอนการจัดทำพินัยกรรม (4-Step Golden Timeline) & BOTTOM BANNER CARD
+                     =========================================================== -->
+                <section class="bg-brandNavy text-white py-12 sm:py-16 relative overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+                        
+                        <!-- Header ขั้นตอนการจัดทำพินัยกรรม -->
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <div>
+                                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-brandGoldLight">ขั้นตอนการจัดทำพินัยกรรม</h2>
+                                <p class="text-slate-300 text-sm sm:text-base mt-1">ง่ายกว่าที่คิด แค่ทำตามขั้นตอนนี้</p>
+                            </div>
+                            <a href="#/security" class="inline-flex items-center space-x-2.5 px-5 py-2.5 rounded-full btn-gold-pill font-heading font-bold text-xs sm:text-sm self-start sm:self-auto">
+                                <span>ดูรายละเอียดทั้งหมด</span>
+                                <span class="w-5 h-5 rounded-full bg-brandNavy text-brandGoldLight flex items-center justify-center">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+
+                        <!-- Timeline 4 ขั้นตอนแนวนอนเชื่อมด้วยเส้นสีทอง -->
+                        <div class="relative">
+                            <!-- เส้นเชื่อมแนวนอนสีทองสำหรับจอใหญ่ -->
+                            <div class="hidden lg:block absolute top-6 left-12 right-12 h-0.5 bg-gradient-to-r from-brandGold/30 via-brandGold to-brandGold/30"></div>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+                                <!-- Step 1 -->
+                                <div class="flex flex-col items-center text-center space-y-3">
+                                    <div class="w-12 h-12 rounded-full bg-brandGold text-brandNavy font-heading font-bold text-lg flex items-center justify-center shadow-lg ring-4 ring-brandNavy">
+                                        1
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-4 w-full">
+                                        <h3 class="font-heading font-semibold text-sm sm:text-base text-white">ศึกษาและทำความเข้าใจ<br>เกี่ยวกับพินัยกรรม</h3>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2 -->
+                                <div class="flex flex-col items-center text-center space-y-3">
+                                    <div class="w-12 h-12 rounded-full bg-brandGold text-brandNavy font-heading font-bold text-lg flex items-center justify-center shadow-lg ring-4 ring-brandNavy">
+                                        2
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-4 w-full">
+                                        <h3 class="font-heading font-semibold text-sm sm:text-base text-white">ตรวจสอบกฎหมาย<br>และรูปแบบที่ถูกต้อง</h3>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3 -->
+                                <div class="flex flex-col items-center text-center space-y-3">
+                                    <div class="w-12 h-12 rounded-full bg-brandGold text-brandNavy font-heading font-bold text-lg flex items-center justify-center shadow-lg ring-4 ring-brandNavy">
+                                        3
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-4 w-full">
+                                        <h3 class="font-heading font-semibold text-sm sm:text-base text-white">จัดทำพินัยกรรม<br>อย่างถูกต้องตามแบบ</h3>
+                                    </div>
+                                </div>
+
+                                <!-- Step 4 -->
+                                <div class="flex flex-col items-center text-center space-y-3">
+                                    <div class="w-12 h-12 rounded-full bg-brandGold text-brandNavy font-heading font-bold text-lg flex items-center justify-center shadow-lg ring-4 ring-brandNavy">
+                                        4
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-4 w-full">
+                                        <h3 class="font-heading font-semibold text-sm sm:text-base text-white">เก็บรักษาเอกสารและ<br>รหัสผ่านอย่างปลอดภัย</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Banner Card (แบนเนอร์โค้งมนภาพครอบครัวอบอุ่นซ้ายมือ + ข้อความขวา + ปุ่มทอง) -->
+                        <div class="rounded-3xl overflow-hidden border border-brandGold/45 bg-gradient-to-r from-[#162B52] via-brandNavy to-brandNavyDark shadow-2xl grid lg:grid-cols-12 items-center">
+                            <div class="lg:col-span-5 h-56 sm:h-64 lg:h-full relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.onerror=null; this.src='https://placehold.co/700x450/0B1B3B/D4AF37?text=Protect+Your+Family';" 
+                                     alt="ครอบครัวอบอุ่นมองพระอาทิตย์ตก" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-brandNavy/30 to-brandNavy"></div>
+                            </div>
+
+                            <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                                <div class="space-y-2">
+                                    <p class="font-heading font-bold text-xl sm:text-2xl text-white leading-snug">
+                                        “เพราะครอบครัว <span class="text-brandGoldLight">คือสิ่งที่สำคัญที่สุด</span><br>
+                                        วางแผนพินัยกรรม เพื่อปกป้องคนที่คุณรัก”
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-slate-300">ทดสอบความเข้าใจเรื่องพินัยกรรม มรดก และความปลอดภัยดิจิทัลได้ทันที</p>
+                                </div>
+
+                                <a href="#/quiz" class="inline-flex items-center space-x-2.5 px-6 py-3.5 rounded-full btn-gold-pill font-heading font-bold text-xs sm:text-sm shrink-0">
+                                    <span>ทำแบบทดสอบวัดความรู้</span>
+                                    <span class="w-5 h-5 rounded-full bg-brandNavy text-brandGoldLight flex items-center justify-center">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        /**
+         * Helper: ส่วนหัวของหน้าเนื้อหาทั้ง 6 หน้า (Dark Navy Banner + Golden Wave)
+         */
+        function renderSubpageHero(badgeText, titleText, subtitleText) {
+            return `
+            <section class="bg-gradient-to-br from-brandNavyDark via-brandNavy to-[#132954] text-white pt-10 pb-8 sm:pt-12 sm:pb-10 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-72 h-72 bg-brandGold/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brandGold/20 border border-brandGold/50 text-brandGoldLight text-xs font-heading font-semibold">
+                        ${badgeText}
+                    </span>
+                    <h1 class="font-heading font-bold text-2xl sm:text-4xl text-white leading-tight">
+                        ${titleText}
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+                        ${subtitleText}
+                    </p>
+                </div>
+            </section>
+            ${getGoldenWaveNavyToCream()}
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 2. หน้ากฎหมายดิจิทัล (#/law)
+         * =====================================================================
+         */
+        function renderLawPage() {
+            return `
+            <div class="page-fade bg-brandCream">
+                ${renderSubpageHero(
+                    'มิติที่ 1 : กฎหมายดิจิทัลและกฎหมายมรดก (Digital & Inheritance Law)',
+                    'กฎหมายไทยที่เกี่ยวข้องกับพินัยกรรม มรดก และธุรกรรมดิจิทัล',
+                    'สรุปกฎหมายไทย 3 ฉบับหลัก ระบุมาตราสำคัญ ลิงก์ต้นฉบับ และตัวอย่างการประยุกต์ใช้จริงเพื่อป้องกันพินัยกรรมตกเป็นโมฆะ'
+                )}
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+                    
+                    <!-- กฎหมายฉบับที่ 1 -->
+                    <article class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandBorder space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3.5 py-1 rounded-full bg-brandNavy text-brandGoldLight text-xs font-heading font-bold">กฎหมายฉบับที่ 1 : กฎหมายหลักว่าด้วยมรดกและพินัยกรรม</span>
+                            <span class="text-xs text-slate-500 font-medium">หมวดหลักการพื้นฐาน</span>
+                        </div>
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-brandNavy">ประมวลกฎหมายแพ่งและพาณิชย์ (ป.พ.พ.) บรรพ 6 ว่าด้วยมรดก</h2>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            กฎหมายหลักที่กำหนดสิทธิการรับมรดกเมื่อบุคคลถึงแก่ความตาย และกำหนด <strong>"แบบของพินัยกรรม"</strong> ทั้ง 5 แบบ ซึ่งหากผู้ทำพินัยกรรมทำผิดแบบที่กฎหมายกำหนด พินัยกรรมนั้นจะตกเป็น <strong>โมฆะ (เสียเปล่า)</strong> ทันที
+                        </p>
+
+                        <div class="grid md:grid-cols-2 gap-5 bg-brandCream rounded-2xl p-5 border border-amber-200/80">
+                            <div class="space-y-2">
+                                <h3 class="font-heading font-bold text-brandNavy text-base">1) ลำดับทายาทโดยธรรม (มาตรา 1629 & 1635)</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    หากไม่ได้ทำพินัยกรรม มรดกจะแบ่งให้ <strong>คู่สมรสที่จดทะเบียนถูกต้อง</strong> ร่วมกับทายาทโดยธรรม 6 ลำดับ ได้แก่: (1) ผู้สืบสันดาน (บุตร หลาน) (2) บิดามารดา (3) พี่น้องร่วมบิดามารดาเดียวกัน (4) พี่น้องร่วมบิดาหรือมารดา (5) ปู่ ย่า ตา ยาย (6) ลุง ป้า น้า อา
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-heading font-bold text-brandNavy text-base">2) แบบของพินัยกรรมทั้ง 5 แบบ (มาตรา 1656-1663)</h3>
+                                <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                                    <li><strong>แบบธรรมดา (ม.1656):</strong> พิมพ์หรือให้ผู้อื่นเขียนได้ แต่ผู้ทำต้องลงลายมือชื่อต่อหน้าพยานอย่างน้อย 2 คนพร้อมกัน</li>
+                                    <li><strong>แบบเขียนเองทั้งฉบับ (ม.1657):</strong> เขียนด้วยลายมือตนเองทั้งหมด ลงวันเดือนปี และลายมือชื่อ (ไม่ต้องมีพยาน)</li>
+                                    <li><strong>แบบเอกสารฝ่ายเมือง (ม.1658):</strong> แจ้งข้อความต่อนายอำเภอหรือผู้อำนวยการเขต</li>
+                                    <li><strong>แบบเอกสารลับ (ม.1660):</strong> ปิดผนึกพินัยกรรมแล้วนำไปยื่นต่อนายอำเภอพร้อมพยาน 2 คน</li>
+                                    <li><strong>แบบทำด้วยวาจา (ม.1663):</strong> ทำได้เฉพาะ <em>พฤติการณ์พิเศษใกล้ความตาย</em> ต่อหน้าพยาน 2 คนพร้อมกันเท่านั้น (การอัดคลิปในมือถือคนเดียวไม่ถือเป็นพินัยกรรม)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="pt-1">
+                            <a href="https://www.krisdika.go.th/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-heading font-semibold text-brandGoldDark hover:text-brandNavy transition">
+                                <span>อ่านต้นฉบับกฎหมาย: สำนักงานคณะกรรมการกฤษฎีกา (ประมวลกฎหมายแพ่งและพาณิชย์ บรรพ 6)</span>
+                                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- กฎหมายฉบับที่ 2 และ 3 -->
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <!-- กฎหมายฉบับที่ 2 -->
+                        <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-brandBorder flex flex-col justify-between space-y-5">
+                            <div class="space-y-3">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-brandGold text-brandNavy text-xs font-heading font-bold">กฎหมายฉบับที่ 2 : กฎหมายธุรกรรมดิจิทัล</span>
+                                <h2 class="font-heading font-bold text-xl text-brandNavy">พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และที่แก้ไขเพิ่มเติม</h2>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    แม้กฎหมายฉบับนี้จะรับรองให้ข้อมูลอิเล็กทรอนิกส์และลายมือชื่ออิเล็กทรอนิกส์ (E-Signature) มีผลผูกพันทางกฎหมายเช่นเดียวกับกระดาษ แต่มี <strong>ข้อยกเว้นสำคัญ</strong> ที่ผู้ทำพินัยกรรมต้องทราบ:
+                                </p>
+                                <div class="bg-brandCream rounded-2xl p-4 border border-amber-200/80 space-y-2 text-sm text-slate-700">
+                                    <p><strong>มาตรา 3 และพระราชกฤษฎีกากำหนดข้อยกเว้น:</strong> กำหนดชัดเจนว่า <em>"มิให้นำพระราชบัญญัตินี้มาใช้บังคับแก่ธุรกรรมเกี่ยวกับครอบครัวและมรดก"</em></p>
+                                    <p><strong>ผลทางกฎหมาย:</strong> การสร้างไฟล์ PDF พินัยกรรมแล้วแปะลายเซ็นดิจิทัล หรือส่งพินัยกรรมทางอีเมล/แชท โดยไม่พิมพ์ออกมาลงนามจริงบนกระดาษต่อหน้าพยาน ยังไม่มีผลสมบูรณ์เป็นพินัยกรรมตามกฎหมายไทย</p>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="https://www.etda.or.th/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-heading font-semibold text-brandNavy hover:text-brandGoldDark transition">
+                                    <span>อ่านต้นฉบับ: สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)</span>
+                                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- กฎหมายฉบับที่ 3 -->
+                        <article class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-brandBorder flex flex-col justify-between space-y-5">
+                            <div class="space-y-3">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-brandSlate text-white text-xs font-heading font-bold">กฎหมายฉบับที่ 3 : การคุ้มครองข้อมูลส่วนบุคคล</span>
+                                <h2 class="font-heading font-bold text-xl text-brandNavy">พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</h2>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    เกี่ยวข้องกับการจัดเก็บข้อมูลส่วนบุคคลในเอกสารพินัยกรรม (เลขบัตรประชาชน บัญชีธนาคาร รายการทรัพย์สิน) และการเข้าถึงข้อมูลดิจิทัลของผู้เสียชีวิต:
+                                </p>
+                                <div class="bg-brandCream rounded-2xl p-4 border border-amber-200/80 space-y-2 text-sm text-slate-700">
+                                    <p><strong>การคุ้มครองข้อมูลผู้เกี่ยวข้อง:</strong> เอกสารพินัยกรรมมักระบุข้อมูลส่วนบุคคลของ <em>ทายาทและพยาน</em> ผู้จัดทำและผู้เก็บรักษาจึงต้องรักษาความมั่นคงปลอดภัยไม่ให้ข้อมูลรั่วไหล</p>
+                                    <p><strong>อำนาจของผู้จัดการมรดก:</strong> ธนาคารและผู้ให้บริการแพลตฟอร์มดิจิทัลมีหน้าที่ปกป้องข้อมูลลูกค้า จึงไม่สามารถเปิดเผยข้อมูลบัญชีผู้ตายให้ทายาททั่วไปได้ จนกว่าจะมี <strong>คำสั่งศาลตั้งผู้จัดการมรดก</strong> มายืนยันตัวตนอย่างถูกต้อง</p>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100">
+                                <a href="https://www.pdpc.or.th/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-heading font-semibold text-brandNavy hover:text-brandGoldDark transition">
+                                    <span>อ่านต้นฉบับ: สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (PDPC)</span>
+                                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- ตัวอย่างการนำไปใช้ 2 ตัวอย่าง -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandGold/40 space-y-6">
+                        <div>
+                            <h2 class="font-heading font-bold text-xl sm:text-2xl text-brandNavy">ตัวอย่างการนำกฎหมายไปใช้ในชีวิตจริง (2 กรณี)</h2>
+                            <p class="text-sm text-slate-600 mt-1">เปรียบเทียบแนวทางปฏิบัติที่เสี่ยงตกเป็นโมฆะกับวิธีปฏิบัติที่ถูกต้องตามกฎหมาย</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- ตัวอย่างที่ 1 -->
+                            <div class="rounded-2xl border border-brandBorder overflow-hidden">
+                                <div class="bg-brandNavy text-brandGoldLight px-5 py-3.5 font-heading font-semibold text-sm">
+                                    ตัวอย่างที่ 1 : การพิมพ์พินัยกรรมด้วยคอมพิวเตอร์หรือสมาร์ทโฟน
+                                </div>
+                                <div class="p-5 space-y-4">
+                                    <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                                        <span class="text-xs font-bold text-rose-700 block mb-1">❌ แบบที่ไม่มีผลตามกฎหมาย (เป็นโมฆะ):</span>
+                                        <p class="text-sm text-slate-700 leading-relaxed">คุณสมศักดิ์อัดคลิปวิดีโอในสมาร์ทโฟนพูดแบ่งมรดก หรือพิมพ์พินัยกรรมในแท็บเล็ตแล้วใช้ปากกา Stylus เซ็นชื่อบนหน้าจอเก็บเป็นไฟล์ PDF ไว้ในเครื่องโดยไม่ได้พิมพ์ออกมาลงนามต่อหน้าพยาน</p>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                                        <span class="text-xs font-bold text-emerald-800 block mb-1">✅ แบบที่ถูกต้องตามกฎหมาย (ป.พ.พ. มาตรา 1656):</span>
+                                        <p class="text-sm text-slate-700 leading-relaxed">คุณสมศักดิ์พิมพ์ร่างพินัยกรรมในคอมพิวเตอร์ให้เรียบร้อย จากนั้น <strong>สั่งพิมพ์ (Print) ออกมาเป็นกระดาษ</strong> แล้วลงลายมือชื่อจริงด้วยปากกาต่อหน้าพยานที่บรรลุนิติภาวะและไม่มีส่วนได้เสียอย่างน้อย 2 คนพร้อมกัน พร้อมให้พยานลงชื่อรับรองในขณะนั้น</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ตัวอย่างที่ 2 -->
+                            <div class="rounded-2xl border border-brandBorder overflow-hidden">
+                                <div class="bg-brandNavy text-brandGoldLight px-5 py-3.5 font-heading font-semibold text-sm">
+                                    ตัวอย่างที่ 2 : การเข้าถึงบัญชีธนาคารออนไลน์และสินทรัพย์ดิจิทัลของผู้เสียชีวิต
+                                </div>
+                                <div class="p-5 space-y-4">
+                                    <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                                        <span class="text-xs font-bold text-rose-700 block mb-1">❌ แบบที่เสี่ยงผิดกฎหมาย (ไม่ควรทำ):</span>
+                                        <p class="text-sm text-slate-700 leading-relaxed">หลังคุณพ่อเสียชีวิต ลูกชายแอบเอานิ้วของคุณพ่อมาสแกนเปิดแอปธนาคารในมือถือ แล้วโอนเงินทั้งหมดออกมาแบ่งกันเองโดยไม่ผ่านกระบวนการตั้งผู้จัดการมรดก เสี่ยงผิดฐานเข้าถึงระบบคอมพิวเตอร์โดยมิชอบและถูกทายาทอื่นฟ้องร้อง</p>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                                        <span class="text-xs font-bold text-emerald-800 block mb-1">✅ แบบที่ถูกต้องตามกฎหมาย:</span>
+                                        <p class="text-sm text-slate-700 leading-relaxed">ทายาทรวบรวมใบมรณบัตรและพินัยกรรม ยื่นคำร้องต่อศาลเพื่อขอ <strong>คำสั่งตั้งผู้จัดการมรดก</strong> จากนั้นนำคำสั่งศาลไปยื่นต่อธนาคารและศูนย์ซื้อขายสินทรัพย์ดิจิทัล (Exchange) อย่างเป็นทางการเพื่อโอนทรัพย์สินเข้ากองมรดกและแบ่งปันอย่างโปร่งใส</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 3. หน้าจริยธรรมดิจิทัล (#/ethics)
+         * =====================================================================
+         */
+        function renderEthicsPage() {
+            return `
+            <div class="page-fade bg-brandCream">
+                ${renderSubpageHero(
+                    'มิติที่ 2 : จริยธรรมดิจิทัล (Digital Ethics)',
+                    'จริยธรรมในการจัดการพินัยกรรมและข้อมูลดิจิทัลหลังความตาย',
+                    'วิเคราะห์ความขัดแย้งเชิงจริยธรรม 2 ประเด็นหลัก ระบุผู้ได้รับผลกระทบ และเปรียบเทียบทางเลือกเพื่อหาทางออกที่เคารพศักดิ์ศรีความเป็นมนุษย์'
+                )}
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+                    
+                    <!-- ผู้ได้รับผลกระทบ (Stakeholders) -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandBorder space-y-5">
+                        <h2 class="font-heading font-bold text-xl text-brandNavy">ผู้ได้รับผลกระทบและผู้มีส่วนได้ส่วนเสีย (Stakeholders)</h2>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/80">
+                                <h3 class="font-heading font-bold text-brandNavy text-sm mb-1">1. เจ้ามรดก (ผู้ตาย)</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">เจ้าของเจตนารมณ์และข้อมูลส่วนตัวที่ต้องการให้ทรัพย์สินตกถึงคนที่รักและรักษาความลับส่วนตัวไว้</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/80">
+                                <h3 class="font-heading font-bold text-brandNavy text-sm mb-1">2. ทายาทโดยธรรม</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">คู่สมรส บุตร บิดามารดา ที่ได้รับผลกระทบโดยตรงต่อความสัมพันธ์ในครอบครัวและส่วนแบ่งทรัพย์สิน</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/80">
+                                <h3 class="font-heading font-bold text-brandNavy text-sm mb-1">3. ผู้รับพินัยกรรม</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">บุคคลหรือองค์กรที่ได้รับทรัพย์สินตามเจตนาในพินัยกรรม ซึ่งอาจถูกครหาหากกระบวนการไม่โปร่งใส</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/80">
+                                <h3 class="font-heading font-bold text-brandNavy text-sm mb-1">4. ผู้จัดการมรดก</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">ผู้ทำหน้าที่รวบรวมและแบ่งมรดก ต้องแบกรับความรับผิดชอบทางจริยธรรมในการเปิดเผยข้อมูลอย่างซื่อสัตย์</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/80">
+                                <h3 class="font-heading font-bold text-brandNavy text-sm mb-1">5. ผู้ให้บริการแพลตฟอร์ม</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">ธนาคาร โซเชียลมีเดีย และกระดานเทรดคริปโทฯ ที่ต้องรักษาสมดุลระหว่างความลับลูกค้ากับสิทธิของทายาท</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ประเด็นจริยธรรมที่ 1 -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandBorder space-y-5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                            <div class="space-y-1">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-brandNavy text-brandGoldLight text-xs font-heading font-bold">ประเด็นจริยธรรมที่ 1</span>
+                                <h2 class="font-heading font-bold text-xl text-brandNavy">สิทธิความเป็นส่วนตัวของผู้ตายในโลกดิจิทัล (Post-mortem Digital Privacy)</h2>
+                                <p class="text-sm text-slate-600">เมื่อเจ้ามรดกเสียชีวิต ทายาทพบรหัสผ่านเข้าอีเมลหรือแชทส่วนตัวซึ่งมีทั้งข้อมูลบัญชีทรัพย์สินและเรื่องส่วนตัวปะปนกัน</p>
+                            </div>
+                            <div class="inline-flex flex-wrap rounded-full bg-brandCream p-1.5 border border-amber-200/80 self-start shrink-0 gap-1">
+                                <button onclick="setEthicsTab(1, 'optionA')" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold transition ${appState.ethicsIssue1Tab === 'optionA' ? 'bg-brandNavy text-white shadow' : 'text-slate-600 hover:text-brandNavy'}">
+                                    ทางเลือกที่ 1
+                                </button>
+                                <button onclick="setEthicsTab(1, 'optionB')" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold transition ${appState.ethicsIssue1Tab === 'optionB' ? 'bg-brandNavy text-white shadow' : 'text-slate-600 hover:text-brandNavy'}">
+                                    ทางเลือกที่ 2
+                                </button>
+                                <button onclick="setEthicsTab(1, 'recommend')" class="px-4 py-1.5 rounded-full text-xs font-heading font-bold transition ${appState.ethicsIssue1Tab === 'recommend' ? 'btn-gold-pill shadow' : 'text-slate-600 hover:text-brandNavy'}">
+                                    ข้อเสนอที่เหมาะสม
+                                </button>
+                            </div>
+                        </div>
+
+                        ${appState.ethicsIssue1Tab === 'optionA' ? `
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2 page-fade">
+                            <h3 class="font-heading font-bold text-rose-900 text-base">ทางเลือกที่ 1 : เปิดอ่านและเผยแพร่ข้อมูลดิจิทัลของผู้เสียชีวิตทั้งหมดโดยไม่จำกัดขอบเขต</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                <strong>แนวคิด:</strong> มองว่าเมื่อเสียชีวิตแล้ว บุคคลย่อมไม่มีสิทธิความเป็นส่วนตัวอีกต่อไป ทายาทจึงเปิดอ่านแชทส่วนตัว รูปภาพลับ หรือนำข้อความส่วนตัวของผู้ตายมาเปิดเผยต่อคนอื่นทั้งหมด
+                            </p>
+                            <p class="text-sm text-rose-800">
+                                <strong>ผลกระทบ:</strong> ละเมิดศักดิ์ศรีความเป็นมนุษย์ของผู้ตาย สร้างความเจ็บปวดทางจิตใจให้คนในครอบครัว และกระทบสิทธิความเป็นส่วนตัวของบุคคลที่สามที่เคยสนทนากับผู้ตายด้วย
+                            </p>
+                        </div>
+                        ` : ''}
+
+                        ${appState.ethicsIssue1Tab === 'optionB' ? `
+                        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2 page-fade">
+                            <h3 class="font-heading font-bold text-amber-900 text-base">ทางเลือกที่ 2 : สั่งลบหรือล็อกบัญชีดิจิทัลทั้งหมดทันทีโดยไม่ตรวจสอบทรัพย์สิน</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                <strong>แนวคิด:</strong> ยึดถือความเป็นส่วนตัวสูงสุดจนไม่ยอมให้ทายาทหรือผู้จัดการมรดกเข้าถึงบัญชีอีเมลหรือคลาวด์ใดๆ เลย
+                            </p>
+                            <p class="text-sm text-amber-900">
+                                <strong>ผลกระทบ:</strong> อาจทำให้เอกสารสิทธิ์ กรมธรรม์ประกันชีวิต หรือรหัสเข้าถึงสินทรัพย์ดิจิทัลที่มีมูลค่าถูกทำลายหรือสูญหายถาวร ทำให้ทายาทเสียสิทธิอันชอบธรรม
+                            </p>
+                        </div>
+                        ` : ''}
+
+                        ${appState.ethicsIssue1Tab === 'recommend' ? `
+                        <div class="p-5 rounded-2xl bg-emerald-50/80 border border-emerald-300 space-y-2 page-fade">
+                            <h3 class="font-heading font-bold text-emerald-900 text-base">✅ ข้อเสนอที่เหมาะสมที่สุด : หลัก "เข้าถึงเท่าที่จำเป็นเพื่อการจัดการมรดก" (Need-to-Know Access)</h3>
+                            <p class="text-sm text-slate-800 leading-relaxed">
+                                <strong>เหตุผลประกอบ:</strong> ควรตั้งค่าฟีเจอร์ <em>Legacy Contact (ผู้ติดต่อรับมรดกบัญชี)</em> ล่วงหน้า และกำหนดให้ผู้จัดการมรดกเข้าถึงเฉพาะโฟลเดอร์หรืออีเมลที่เกี่ยวกับการเงิน กรมธรรม์ และทรัพย์สินเท่านั้น โดยงดเว้นการเปิดอ่านหรือเผยแพร่ข้อความส่วนตัวที่ไม่เกี่ยวข้อง เพื่อรักษาสมดุลระหว่าง <strong>การเคารพความเป็นส่วนตัวของผู้วายชนม์</strong> และ <strong>สิทธิอันชอบธรรมของทายาท</strong>
+                            </p>
+                        </div>
+                        ` : ''}
+                    </section>
+
+                    <!-- ประเด็นจริยธรรมที่ 2 -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandBorder space-y-5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                            <div class="space-y-1">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-brandGold text-brandNavy text-xs font-heading font-bold">ประเด็นจริยธรรมที่ 2</span>
+                                <h2 class="font-heading font-bold text-xl text-brandNavy">ความโปร่งใสและเป็นธรรมในการเข้าถึงบัญชีและทรัพย์สินดิจิทัลของทายาท</h2>
+                                <p class="text-sm text-slate-600">กรณีทายาทที่ดูแลอุปกรณ์ดิจิทัลแอบปิดบังบัญชีคริปโทฯ ไม่แจ้งทายาทร่วม หรือชักจูงผู้สูงอายุให้แก้ไขพินัยกรรมผ่านสื่อออนไลน์</p>
+                            </div>
+                            <div class="inline-flex flex-wrap rounded-full bg-brandCream p-1.5 border border-amber-200/80 self-start shrink-0 gap-1">
+                                <button onclick="setEthicsTab(2, 'optionA')" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold transition ${appState.ethicsIssue2Tab === 'optionA' ? 'bg-brandNavy text-white shadow' : 'text-slate-600 hover:text-brandNavy'}">
+                                    ทางเลือกที่ 1
+                                </button>
+                                <button onclick="setEthicsTab(2, 'optionB')" class="px-4 py-1.5 rounded-full text-xs font-heading font-semibold transition ${appState.ethicsIssue2Tab === 'optionB' ? 'bg-brandNavy text-white shadow' : 'text-slate-600 hover:text-brandNavy'}">
+                                    ทางเลือกที่ 2
+                                </button>
+                                <button onclick="setEthicsTab(2, 'recommend')" class="px-4 py-1.5 rounded-full text-xs font-heading font-bold transition ${appState.ethicsIssue2Tab === 'recommend' ? 'btn-gold-pill shadow' : 'text-slate-600 hover:text-brandNavy'}">
+                                    ข้อเสนอที่เหมาะสม
+                                </button>
+                            </div>
+                        </div>
+
+                        ${appState.ethicsIssue2Tab === 'optionA' ? `
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2 page-fade">
+                            <h3 class="font-heading font-bold text-rose-900 text-base">ทางเลือกที่ 1 : ปิดบังข้อมูลทรัพย์สินดิจิทัลหรือโน้มน้าวผู้สูงอายุเพื่อประโยชน์ส่วนตัว</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                <strong>แนวคิด:</strong> อาศัยความได้เปรียบทางความรู้ด้านเทคโนโลยี (Digital Divide) แอบโอนสินทรัพย์ดิจิทัลที่ตรวจสอบยาก หรือใช้ความใกล้ชิดชักจูงผู้สูงอายุให้ยกทรัพย์สินให้ตนเพียงผู้เดียว
+                            </p>
+                            <p class="text-sm text-rose-800">
+                                <strong>ผลกระทบ:</strong> ทำลายความไว้วางใจในครอบครัวอย่างถาวร เกิดการฟ้องร้องเพิกถอนพินัยกรรม และเสี่ยงถูกกำจัดมิให้รับมรดกตาม ป.พ.พ. มาตรา 1605 ฐานยักย้ายปิดบังทรัพย์มรดก
+                            </p>
+                        </div>
+                        ` : ''}
+
+                        ${appState.ethicsIssue2Tab === 'optionB' ? `
+                        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2 page-fade">
+                            <h3 class="font-heading font-bold text-amber-900 text-base">ทางเลือกที่ 2 : หลีกเลี่ยงการสื่อสารเรื่องทรัพย์สินดิจิทัลเพราะถือเป็นเรื่องต้องห้าม</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                <strong>แนวคิด:</strong> ไม่จัดทำบัญชีทรัพย์สินและไม่สื่อสารเจตนารมณ์ล่วงหน้า ปล่อยให้ทายาทไปค้นหาและตกลงแบ่งกันเองภายหลัง
+                            </p>
+                            <p class="text-sm text-amber-900">
+                                <strong>ผลกระทบ:</strong> เมื่อเกิดเหตุไม่คาดฝัน ทายาทไม่ทราบว่ามีทรัพย์สินดิจิทัลอยู่ที่ใดบ้าง และมักเกิดความระแวงสงสัยกันเองในหมู่พี่น้อง
+                            </p>
+                        </div>
+                        ` : ''}
+
+                        ${appState.ethicsIssue2Tab === 'recommend' ? `
+                        <div class="p-5 rounded-2xl bg-emerald-50/80 border border-emerald-300 space-y-2 page-fade">
+                            <h3 class="font-heading font-bold text-emerald-900 text-base">✅ ข้อเสนอที่เหมาะสมที่สุด : ยึดหลักความซื่อสัตย์ โปร่งใส และมีพยานที่เป็นกลาง</h3>
+                            <p class="text-sm text-slate-800 leading-relaxed">
+                                <strong>เหตุผลประกอบ:</strong> ในการทำพินัยกรรมของผู้สูงอายุควรให้มีพยานบุคคลที่เป็นกลาง (เช่น ทนายความ หรือเจ้าหน้าที่เขต/อำเภอ) รับรองเจตนาที่แท้จริงโดยปราศจากการชี้นำ และผู้จัดการมรดกต้องจัดทำ <strong>บัญชีทรัพย์สินทั้งหมดรวมถึงสินทรัพย์ดิจิทัล</strong> แสดงต่อทายาททุกคนอย่างโปร่งใส เพื่อให้เกิดความเป็นธรรมและความปรองดองในครอบครัว
+                            </p>
+                        </div>
+                        ` : ''}
+                    </section>
+                </div>
+            </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 4. หน้าความปลอดภัยดิจิทัล (#/security)
+         * =====================================================================
+         */
+        function renderSecurityPage() {
+            const securityPairs = [
+                {
+                    num: '01',
+                    riskTitle: 'การทำพินัยกรรมเป็นไฟล์ดิจิทัลล้วนแล้วตกเป็นโมฆะตามกฎหมาย',
+                    riskDesc: 'การบันทึกพินัยกรรมเป็นไฟล์ Word, PDF หรือคลิปวิดีโอในมือถือโดยไม่พิมพ์ออกมาลงนามต่อหน้าพยาน 2 คน ทำให้เอกสารไม่มีผลบังคับใช้ตาม ป.พ.พ. และ พ.ร.บ. ธุรกรรมอิเล็กทรอนิกส์ฯ มาตรา 3',
+                    measureTitle: 'ใช้ดิจิทัลช่วยร่างเอกสาร แต่ต้องพิมพ์ลงกระดาษและลงนามต่อหน้าพยานจริง',
+                    measureDesc: 'พิมพ์ร่างพินัยกรรมในคอมพิวเตอร์ให้ชัดเจน แล้วสั่งพิมพ์ลงบนกระดาษ ให้ผู้ทำพินัยกรรมและพยานอย่างน้อย 2 คนลงลายมือชื่อจริงพร้อมกัน และเก็บรักษาต้นฉบับกระดาษไว้ในที่ปลอดภัย'
+                },
+                {
+                    num: '02',
+                    riskTitle: 'การสูญหายของ Private Key / Seed Phrase และรหัสผ่านบัญชีดิจิทัล',
+                    riskDesc: 'เจ้าของทรัพย์สินเก็บเงินคริปโทฯ ใน Hardware Wallet หรือบัญชีลงทุนออนไลน์ แต่ไม่ได้บันทึกวลีกู้คืน (Seed Phrase 12-24 คำ) หรือไม่เคยวางระบบส่งมอบรหัสผ่านไว้ เมื่อเสียชีวิตทรัพย์สินจะถูกล็อกถาวร',
+                    measureTitle: 'จัดทำบัญชีสินทรัพย์ดิจิทัล (Digital Asset Inventory) และระบบส่งมอบกุญแจสำรอง',
+                    measureDesc: 'จดบันทึกรายชื่อแพลตฟอร์มและ Seed Phrase ลงบนแผ่นโลหะหรือกระดาษกันน้ำ (ห้ามถ่ายรูปเก็บในมือถือ) แยกเก็บในตู้นิรภัยธนาคาร พร้อมตั้งค่า Legacy Contact (เช่น Apple/Google) เพื่อส่งมอบสิทธิ์ให้ทายาท'
+                },
+                {
+                    num: '03',
+                    riskTitle: 'การแอบอ้างสวมรอยบัญชีผู้เสียชีวิต หรือมิจฉาชีพหลอกลวงเรื่องมรดกออนไลน์',
+                    riskDesc: 'แฮกเกอร์สวมรอยเข้าใช้งานบัญชีโซเชียลมีเดียของผู้เสียชีวิตเพื่อหลอกยืมเงินคนรู้จัก หรือแก๊งคอลเซ็นเตอร์ส่งลิงก์ปลอมอ้างว่ามีมรดกตกทอดเพื่อหลอกดูดข้อมูลบัตรประชาชนและรหัส OTP',
+                    measureTitle: 'ตั้งค่าจัดการบัญชีล่วงหน้า เปิดใช้งาน 2FA และตรวจสอบแหล่งที่มาเสมอ',
+                    measureDesc: 'เปิดใช้งานการยืนยันตัวตนแบบสองชั้น (2FA) ทุกบัญชี ตั้งค่าผู้ติดต่อรับมรดกบัญชี (Legacy Contact) เพื่อแจ้งสถานะบัญชีเมื่อเสียชีวิต และไม่กรอกข้อมูลส่วนตัวผ่านลิงก์ SMS/LINE ที่ไม่น่าเชื่อถือ'
+                },
+                {
+                    num: '04',
+                    riskTitle: 'ไฟล์ร่างพินัยกรรมและรายการทรัพย์สินถูกแฮกหรือรั่วไหลบนคลาวด์',
+                    riskDesc: 'การอัปโหลดไฟล์ร่างพินัยกรรมและเลขบัญชีธนาคารไว้ใน Google Drive, iCloud หรือส่งอีเมลโดยไม่เข้ารหัส หากบัญชีถูกเจาะระบบ ข้อมูลทรัพย์สินทั้งหมดจะรั่วไหลและเสี่ยงถูกดัดแปลงแก้ไข',
+                    measureTitle: 'การเข้ารหัสไฟล์ (File Encryption) และการตรวจสอบความถูกต้องด้วยค่า Hash',
+                    measureDesc: 'เข้ารหัสไฟล์ PDF/ZIP ด้วยรหัสผ่านที่แข็งแรง (12 ตัวอักษรขึ้นไป) บันทึกค่า Hash เพื่อยืนยันว่าไฟล์ไม่ถูกแก้ไข และลบไฟล์ร่างออกจากคลาวด์และถังขยะทันทีหลังพิมพ์ฉบับจริงเสร็จสิ้น'
+                }
+            ];
+
+            return `
+            <div class="page-fade bg-brandCream">
+                ${renderSubpageHero(
+                    'มิติที่ 3 : ความปลอดภัยทางดิจิทัล (Digital Security)',
+                    'ความเสี่ยงและมาตรการปกป้องเอกสารพินัยกรรมและสินทรัพย์ดิจิทัล',
+                    'จับคู่ความเสี่ยง 4 ประการกับมาตรการป้องกันที่ตรงจุด พร้อมลำดับการรับมือเบื้องต้น 5 ขั้นตอนเมื่อเกิดเหตุฉุกเฉิน'
+                )}
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+                    
+                    <!-- จับคู่ 4 ความเสี่ยง กับ 4 มาตรการป้องกัน -->
+                    <div class="space-y-4">
+                        <h2 class="font-heading font-bold text-xl sm:text-2xl text-brandNavy">4 ความเสี่ยงสำคัญ และมาตรการป้องกันที่ตรงกับแต่ละข้อ</h2>
+                        
+                        <div class="space-y-4">
+                            ${securityPairs.map(item => `
+                            <div class="bg-white rounded-3xl shadow-sm border border-brandBorder overflow-hidden grid lg:grid-cols-12">
+                                <div class="lg:col-span-6 p-6 bg-rose-50/45 border-b lg:border-b-0 lg:border-r border-brandBorder space-y-2">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-0.5 rounded-full bg-rose-600 text-white text-xs font-heading font-bold">ความเสี่ยงที่ ${item.num}</span>
+                                        <span class="text-xs font-semibold text-rose-700">ภัยคุกคาม (Risk)</span>
+                                    </div>
+                                    <h3 class="font-heading font-bold text-brandCharcoal text-base">${item.riskTitle}</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">${item.riskDesc}</p>
+                                </div>
+                                <div class="lg:col-span-6 p-6 bg-emerald-50/35 space-y-2">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-0.5 rounded-full bg-brandNavy text-brandGoldLight text-xs font-heading font-bold">มาตรการป้องกันที่ ${item.num}</span>
+                                        <span class="text-xs font-semibold text-emerald-800">แนวทางป้องกัน (Safeguard)</span>
+                                    </div>
+                                    <h3 class="font-heading font-bold text-brandNavy text-base">${item.measureTitle}</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">${item.measureDesc}</p>
+                                </div>
+                            </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- ลำดับการรับมือเบื้องต้นเมื่อเกิดเหตุ 5 ขั้นตอน -->
+                    <section class="bg-brandNavy text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-brandGold/40 space-y-6">
+                        <div>
+                            <span class="px-3.5 py-1 rounded-full bg-brandGold/20 text-brandGoldLight border border-brandGold/40 text-xs font-heading font-semibold">Incident Response Plan</span>
+                            <h2 class="font-heading font-bold text-xl sm:text-2xl mt-2">ลำดับการรับมือเบื้องต้น 5 ขั้นตอน เมื่อพบว่าข้อมูลพินัยกรรมหรือบัญชีมรดกรั่วไหล/ถูกแอบอ้าง</h2>
+                            <p class="text-sm text-slate-300 mt-1">หากสงสัยว่าไฟล์ร่างพินัยกรรมถูกแฮก รหัสผ่านบัญชีทรัพย์สินรั่วไหล หรือมีมิจฉาชีพแอบอ้างชื่อ ให้ปฏิบัติตามลำดับทันที</p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <div class="navy-glass-card rounded-2xl p-4 space-y-2">
+                                <div class="w-8 h-8 rounded-full bg-brandGold text-brandNavy font-heading font-bold flex items-center justify-center text-sm">1</div>
+                                <h3 class="font-heading font-bold text-sm text-brandGoldLight">ตัดการเชื่อมต่อและอายัดบัญชี</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">รีบเปลี่ยนรหัสผ่านอีเมล คลาวด์ และแอปธนาคารทั้งหมด เปิด 2FA และโทรอายัดบัญชีธนาคาร/กระดานเทรดคริปโทฯ ทันที</p>
+                            </div>
+
+                            <div class="navy-glass-card rounded-2xl p-4 space-y-2">
+                                <div class="w-8 h-8 rounded-full bg-brandGold text-brandNavy font-heading font-bold flex items-center justify-center text-sm">2</div>
+                                <h3 class="font-heading font-bold text-sm text-brandGoldLight">ยกเลิกพินัยกรรมฉบับที่เสี่ยง</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">หากข้อมูลในพินัยกรรมรั่วไหลหรือถูกปลอมแปลง ให้ทำพินัยกรรมฉบับใหม่ลงวันที่ล่าสุดเพื่อเพิกถอนฉบับเดิมตามกฎหมายทันที</p>
+                            </div>
+
+                            <div class="navy-glass-card rounded-2xl p-4 space-y-2">
+                                <div class="w-8 h-8 rounded-full bg-brandGold text-brandNavy font-heading font-bold flex items-center justify-center text-sm">3</div>
+                                <h3 class="font-heading font-bold text-sm text-brandGoldLight">รวบรวมหลักฐานดิจิทัล</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">บันทึกภาพหน้าจอ ประวัติการเข้าสู่ระบบ (Login Log) อีเมลปลอม หรือเบอร์โทรของมิจฉาชีพเก็บไว้เป็นหลักฐาน</p>
+                            </div>
+
+                            <div class="navy-glass-card rounded-2xl p-4 space-y-2">
+                                <div class="w-8 h-8 rounded-full bg-brandGold text-brandNavy font-heading font-bold flex items-center justify-center text-sm">4</div>
+                                <h3 class="font-heading font-bold text-sm text-brandGoldLight">แจ้งเตือนสมาชิกในครอบครัว</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">รีบแจ้งทายาทและพยานในพินัยกรรมให้ทราบสถานการณ์ เพื่อป้องกันไม่ให้มิจฉาชีพนำข้อมูลไปหลอกลวงคนในครอบครัวต่อ</p>
+                            </div>
+
+                            <div class="navy-glass-card rounded-2xl p-4 space-y-2">
+                                <div class="w-8 h-8 rounded-full bg-brandGold text-brandNavy font-heading font-bold flex items-center justify-center text-sm">5</div>
+                                <h3 class="font-heading font-bold text-sm text-brandGoldLight">แจ้งความตำรวจไซเบอร์</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed">นำหลักฐานเข้าแจ้งความต่อกองบัญชาการตำรวจสืบสวนสอบสวนอาชญากรรมทางเทคโนโลยี (โทร 1441) และปรึกษาทนายความ</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 5. หน้ากรณีศึกษา (#/casestudy)
+         * =====================================================================
+         */
+        function renderCaseStudyPage() {
+            return `
+            <div class="page-fade bg-brandCream">
+                ${renderSubpageHero(
+                    'กรณีศึกษาจำลอง (Interactive Case Study)',
+                    'กรณีศึกษา: "พินัยกรรมในไฟล์ PDF กับกระเป๋าเงินดิจิทัลของคุณปู่สมชาย"',
+                    'ร่วมวิเคราะห์เหตุการณ์จำลองที่ผสมผสานระหว่างมรดกแบบดั้งเดิมกับสินทรัพย์ดิจิทัล ครบทั้ง 3 มิติ พร้อมจุดตัดสินใจ'
+                )}
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+                    
+                    <!-- บริบทและผู้เกี่ยวข้อง -->
+                    <div class="grid lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandBorder space-y-4">
+                            <h2 class="font-heading font-bold text-xl text-brandNavy flex items-center space-x-2.5">
+                                <span class="w-2 h-6 rounded-full bg-brandGold inline-block"></span>
+                                <span>บริบทของเหตุการณ์ (Context)</span>
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                                <strong>คุณปู่สมชาย</strong> วัย 72 ปี เป็นอดีตวิศวกรที่ชื่นชอบเทคโนโลยี ก่อนเสียชีวิตด้วยโรคหัวใจวายเฉียบพลัน คุณปู่ได้พิมพ์พินัยกรรมลงในคอมพิวเตอร์แล้วบันทึกเป็น <strong>ไฟล์ PDF ชื่อ "พินัยกรรมของพ่อ.pdf"</strong> ใส่ไว้ในโฟลเดอร์ Google Drive ส่วนตัว โดยในไฟล์ระบุข้อความว่า <em>"ขอยกบ้านและที่ดินให้ลูกชายคนโต ส่วนเงินในกระเป๋าเงินคริปโทเคอร์เรนซี (Hardware Wallet) มูลค่า 3 ล้านบาท ขอยกให้ลูกสาวคนเล็ก"</em> พร้อมแปะรูปภาพลายเซ็นของตนเองไว้ท้ายไฟล์ PDF แต่ <strong>ไม่ได้สั่งพิมพ์ออกมาลงนามต่อหน้าพยาน</strong>
+                            </p>
+                            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                                หลังงานศพ ลูกชายคนโตเปิดคอมพิวเตอร์ของคุณปู่และพบไฟล์ PDF ดังกล่าว รวมถึงพบกระดาษจด <strong>Seed Phrase 24 คำ</strong> ของกระเป๋าเงินคริปโทฯ อยู่ในลิ้นชักโต๊ะทำงาน หากลูกชายคนโตนำเรื่องนี้ไปปรึกษาทนายความครอบครัว ผลทางกฎหมายและทางออกจะเป็นอย่างไร?
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandBorder space-y-4">
+                            <h2 class="font-heading font-bold text-xl text-brandNavy flex items-center space-x-2.5">
+                                <span class="w-2 h-6 rounded-full bg-brandNavy inline-block"></span>
+                                <span>ผู้เกี่ยวข้องในเหตุการณ์ (Stakeholders)</span>
+                            </h2>
+                            <ul class="space-y-3 text-sm">
+                                <li class="p-3 rounded-2xl bg-brandCream border border-amber-200/80">
+                                    <strong class="text-brandNavy block">1. คุณปู่สมชาย (เจ้ามรดก):</strong>
+                                    <span class="text-slate-600">ผู้ตั้งใจแบ่งทรัพย์สินให้ลูกทั้งสองคนอย่างเท่าเทียม แต่เข้าใจผิดว่าไฟล์ PDF แปะลายเซ็นใช้เป็นพินัยกรรมได้</span>
+                                </li>
+                                <li class="p-3 rounded-2xl bg-brandCream border border-amber-200/80">
+                                    <strong class="text-brandNavy block">2. ลูกชายคนโต:</strong>
+                                    <span class="text-slate-600">ทายาทโดยธรรมผู้พบไฟล์ PDF และรหัส Seed Phrase ในคอมพิวเตอร์ของคุณปู่เป็นคนแรก</span>
+                                </li>
+                                <li class="p-3 rounded-2xl bg-brandCream border border-amber-200/80">
+                                    <strong class="text-brandNavy block">3. ลูกสาวคนเล็ก:</strong>
+                                    <span class="text-slate-600">ทายาทโดยธรรมที่มีชื่อรับมรดกกระเป๋าเงินดิจิทัลตามเจตนารมณ์ในไฟล์ PDF ของคุณปู่</span>
+                                </li>
+                                <li class="p-3 rounded-2xl bg-brandCream border border-amber-200/80">
+                                    <strong class="text-brandNavy block">4. ทนายความครอบครัว:</strong>
+                                    <span class="text-slate-600">ผู้ให้คำแนะนำทางกฎหมายและแนวทางการจัดการมรดกที่ถูกต้องตามประมวลกฎหมายแพ่งและพาณิชย์</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- จุดตัดสินใจ Interactive (Decision Point) -->
+                    <section class="bg-brandNavy text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-brandGold/40 space-y-6">
+                        <div class="space-y-2">
+                            <span class="px-3.5 py-1 rounded-full bg-brandGold/20 text-brandGoldLight border border-brandGold/40 text-xs font-heading font-semibold">จุดตัดสินใจ (Decision Point)</span>
+                            <h2 class="font-heading font-bold text-xl sm:text-2xl">หากคุณเป็น "ลูกชายคนโต" เมื่อทราบว่าไฟล์ PDF พินัยกรรมไม่มีผลสมบูรณ์ตามกฎหมาย คุณจะตัดสินใจอย่างไร?</h2>
+                            <p class="text-sm text-slate-300">คลิกเลือกทางเลือกด้านล่างเพื่อดูผลลัพธ์ที่จะเกิดขึ้นตามมา</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <button onclick="setCaseDecision('ignore')" class="text-left p-5 rounded-2xl border-2 transition-all ${appState.caseDecision === 'ignore' ? 'bg-rose-950/90 border-rose-400 shadow-lg' : 'navy-glass-card hover:border-brandGold'}">
+                                <div class="font-heading font-bold text-rose-300 text-base mb-1">ทางเลือกที่ 1 : ลบไฟล์ PDF ทิ้ง แอบโอนเหรียญคริปโทฯ และขอหารครึ่งบ้านกับที่ดิน</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">ถือโอกาสที่พินัยกรรม PDF เป็นโมฆะ แอบใช้ Seed Phrase โอนเหรียญ 3 ล้านบาทเข้ากระเป๋าตัวเองเงียบๆ แล้วนำบ้านกับที่ดินมาแบ่งคนละครึ่งตามกฎหมายทายาทโดยธรรม</p>
+                            </button>
+
+                            <button onclick="setCaseDecision('cooperate')" class="text-left p-5 rounded-2xl border-2 transition-all ${appState.caseDecision === 'cooperate' ? 'bg-emerald-950/90 border-emerald-400 shadow-lg' : 'navy-glass-card hover:border-brandGold'}">
+                                <div class="font-heading font-bold text-brandGoldLight text-base mb-1">ทางเลือกที่ 2 : เปิดเผยไฟล์ PDF และ Seed Phrase ต่อหน้าทนายและน้องสาว เพื่อทำสัญญาแบ่งปันมรดก</div>
+                                <p class="text-xs text-slate-300 leading-relaxed">ยอมรับความจริงตามกฎหมายว่าไฟล์ PDF ไม่สมบูรณ์ แต่เคารพเจตนารมณ์สุดท้ายของคุณปู่ โดยชวนน้องสาวทำ "สัญญาประนีประนอมยอมความแบ่งปันทรัพย์มรดก" ให้เป็นไปตามความตั้งใจของคุณปู่</p>
+                            </button>
+                        </div>
+
+                        ${appState.caseDecision === 'ignore' ? `
+                        <div class="p-5 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-sm space-y-2 page-fade">
+                            <h3 class="font-heading font-bold text-rose-200 text-base">⚠️ ผลลัพธ์ของการตัดสินใจ (ทางเลือกที่ 1 : ยักยอกปิดบังทรัพย์มรดก)</h3>
+                            <p class="text-slate-100 leading-relaxed">
+                                <strong>หายนะทั้งทางกฎหมายและครอบครัว:</strong> ธุรกรรมบนบล็อกเชนสามารถตรวจสอบย้อนหลังได้ (Traceable) เมื่อตรวจสอบประวัติการเข้าใช้งานคอมพิวเตอร์และเส้นทางการโอนเหรียญ ลูกชายคนโตจะถูกดำเนินคดีฐานยักย้ายปิดบังทรัพย์มรดก ซึ่งตาม <strong>ป.พ.พ. มาตรา 1605</strong> ส่งผลให้ <em>ถูกกำจัดมิให้รับมรดกของคุณปู่เลยแม้แต่บาทเดียว</em> และทำลายความสัมพันธ์พี่น้องอย่างไม่อาจฟื้นฟูได้
+                            </p>
+                        </div>
+                        ` : ''}
+
+                        ${appState.caseDecision === 'cooperate' ? `
+                        <div class="p-5 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-sm space-y-2 page-fade">
+                            <h3 class="font-heading font-bold text-emerald-200 text-base">✅ ผลลัพธ์ของการตัดสินใจ (ทางเลือกที่ 2 : เคารพเจตนารมณ์และทำสัญญาแบ่งมรดก)</h3>
+                            <p class="text-slate-100 leading-relaxed">
+                                <strong>ทางออกที่งดงามและถูกต้องตามกฎหมาย:</strong> แม้พินัยกรรมไฟล์ PDF จะใช้บังคับไม่ได้โดยตรง แต่เมื่อทายาทโดยธรรมทั้งสองคน (พี่ชายและน้องสาว) ตกลงยินยอมร่วมกัน สามารถทำ <strong>สัญญาแบ่งปันทรัพย์มรดก (ป.พ.พ. มาตรา 1750)</strong> ต่อหน้าทนายความเพื่อโอนบ้านให้พี่ชายและโอนคริปโทฯ ให้น้องสาวตามเจตนาของคุณปู่ได้สมบูรณ์ตามกฎหมาย
+                            </p>
+                        </div>
+                        ` : ''}
+                    </section>
+
+                    <!-- วิเคราะห์เหตุการณ์ครบ 3 มิติ -->
+                    <section class="space-y-4">
+                        <h2 class="font-heading font-bold text-xl text-brandNavy">วิเคราะห์กรณีศึกษาครบทั้ง 3 มิติ</h2>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-3xl p-6 shadow-sm border-t-4 border-brandGold border-x border-b border-brandBorder space-y-2">
+                                <h3 class="font-heading font-bold text-brandNavy text-base">1. มิติกฎหมาย (Law)</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    ไฟล์ PDF แปะรูปลายเซ็นตกเป็น <strong>โมฆะตาม ป.พ.พ. มาตรา 1656</strong> และไม่ได้รับการรับรองตาม พ.ร.บ. ธุรกรรมอิเล็กทรอนิกส์ฯ มาตรา 3 ทรัพย์สินทั้งหมดจึงกลายเป็นมรดกที่ตกแก่ทายาทโดยธรรมลำดับที่ 1 (ลูกทั้งสองคนคนละครึ่ง) เว้นแต่ทายาททั้งสองจะตกลงทำสัญญาแบ่งปันมรดกตามเจตนาเดิมของคุณปู่
+                                </p>
+                            </div>
+
+                            <div class="bg-white rounded-3xl p-6 shadow-sm border-t-4 border-brandSlate border-x border-b border-brandBorder space-y-2">
+                                <h3 class="font-heading font-bold text-brandNavy text-base">2. มิติจริยธรรม (Ethics)</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    แม้กฎหมายจะเปิดช่องให้ลูกชายคนโตเรียกร้องแบ่งบ้านและคริปโทฯ คนละครึ่งได้ แต่ในทางจริยธรรม <strong>"เจตนารมณ์สุดท้ายของผู้วายชนม์"</strong> และ <strong>"ความซื่อสัตย์ต่อสายเลือด"</strong> มีคุณค่าเหนือกว่าผลประโยชน์ทางวัตถุ การเคารพความตั้งใจของคุณปู่คือการแสดงความกตัญญูและรักษาความสามัคคีในครอบครัว
+                                </p>
+                            </div>
+
+                            <div class="bg-white rounded-3xl p-6 shadow-sm border-t-4 border-brandNavy border-x border-b border-brandBorder space-y-2">
+                                <h3 class="font-heading font-bold text-brandNavy text-base">3. มิติความปลอดภัย (Security)</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    คุณปู่สมชายมีความเสี่ยง 2 จุด คือ (1) เก็บไฟล์ PDF พินัยกรรมไว้บนคลาวด์โดยไม่เข้ารหัส (เสี่ยงถูกแอบแก้ไข) และ (2) จด Seed Phrase ไว้ในลิ้นชักที่ใครก็เปิดอ่านได้ ควรเก็บ Seed Phrase ในที่ปลอดภัยสูงและระบุพิกัดการเข้าถึงไว้ในพินัยกรรมฉบับกระดาษที่ปิดผนึกอย่างมิดชิด
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- เสนอวิธีรับมือพร้อมเหตุผล -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandGold/40 space-y-4">
+                        <h2 class="font-heading font-bold text-xl text-brandNavy">ข้อเสนอวิธีรับมือและป้องกันปัญหา (พร้อมเหตุผลประกอบ)</h2>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-5 rounded-2xl bg-brandCream border border-amber-200/80 space-y-2">
+                                <h3 class="font-heading font-bold text-brandNavy text-base">1. แยก "พินัยกรรมกระดาษ" ออกจาก "รหัสผ่านดิจิทัล"</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    <strong>วิธีปฏิบัติ:</strong> พิมพ์พินัยกรรมลงกระดาษและลงนามต่อหน้าพยาน 2 คนตามกฎหมาย โดยระบุแค่ว่ามีบัญชีคริปโทฯ อยู่ที่ใด แต่ <em>ห้ามเขียน Seed Phrase ลงในพินัยกรรมโดยตรง</em> ให้แยกเก็บ Seed Phrase ไว้ในตู้นิรภัยแทน <strong>(เหตุผล: เพื่อให้มีผลสมบูรณ์ตามกฎหมายและป้องกันรหัสผ่านรั่วไหลระหว่างเปิดพินัยกรรมต่อหน้าพยานและศาล)</strong>
+                                </p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-brandCream border border-amber-200/80 space-y-2">
+                                <h3 class="font-heading font-bold text-brandNavy text-base">2. ยื่นคำร้องขอตั้งผู้จัดการมรดกและทำสัญญาแบ่งปันมรดก</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    <strong>วิธีปฏิบัติ:</strong> เมื่อพินัยกรรมดิจิทัลไม่สมบูรณ์ ทายาทควรร่วมกันยื่นคำร้องต่อศาลตั้งผู้จัดการมรดก และทำบันทึกข้อตกลงแบ่งปันทรัพย์สินเป็นลายลักษณ์อักษร <strong>(เหตุผล: เพื่อป้องกันข้อพิพาททางกฎหมายในอนาคตและทำให้การโอนกรรมสิทธิ์บ้านและที่ดินที่สำนักงานที่ดินดำเนินการได้ถูกต้อง)</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 6. หน้าแบบทดสอบ (#/quiz)
+         * =====================================================================
+         */
+        function renderQuizPage() {
+            const totalQuestions = QUIZ_QUESTIONS.length;
+            const answeredCount = Object.keys(appState.quizAnswers).length;
+            
+            let score = 0;
+            if (appState.quizSubmitted) {
+                QUIZ_QUESTIONS.forEach((q, idx) => {
+                    if (appState.quizAnswers[idx] === q.correctIndex) {
+                        score++;
+                    }
+                });
+            }
+
+            let badgeText = '';
+            let badgeColor = '';
+            if (appState.quizSubmitted) {
+                if (score >= 7) {
+                    badgeText = 'ยอดเยี่ยม! ผู้รอบรู้ด้านพินัยกรรม กฎหมายมรดก และความปลอดภัยดิจิทัล';
+                    badgeColor = 'bg-emerald-500 text-white';
+                } else if (score >= 5) {
+                    badgeText = 'ผ่านเกณฑ์! มีความเข้าใจพื้นฐานที่ดี ควรทบทวนข้อที่พลาดเพิ่มเติม';
+                    badgeColor = 'bg-brandGold text-brandNavy';
+                } else {
+                    badgeText = 'ควรทบทวนเนื้อหาทั้ง 3 มิติเพิ่มเติมเพื่อวางแผนจัดการมรดกได้อย่างถูกต้อง';
+                    badgeColor = 'bg-rose-500 text-white';
+                }
+            }
+
+            return `
+            <div class="page-fade bg-brandCream">
+                ${renderSubpageHero(
+                    'แบบทดสอบวัดความเข้าใจ (Interactive Quiz)',
+                    'แบบทดสอบความรู้พินัยกรรม มรดก และความปลอดภัยดิจิทัล (8 ข้อ)',
+                    'ครอบคลุมทั้ง 3 มิติ (กฎหมาย จริยธรรม ความปลอดภัย) และมีคำถามจากสถานการณ์จำลอง 3 ข้อ พร้อมตรวจคะแนนและอธิบายเฉลยรายข้อ'
+                )}
+
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+                    
+                    <!-- แถบสถานะจำนวนข้อที่ตอบ -->
+                    <div class="flex items-center justify-between bg-white px-5 py-3.5 rounded-2xl border border-brandGold/40 shadow-sm">
+                        <span class="text-sm font-heading font-medium text-slate-600">ความคืบหน้าการทำแบบทดสอบ</span>
+                        <span class="text-sm font-heading font-bold text-brandNavy">ตอบแล้ว <span class="text-brandGoldDark text-base">${answeredCount}</span> / ${totalQuestions} ข้อ</span>
+                    </div>
+
+                    ${appState.quizSubmitted ? `
+                    <!-- แสดงผลคะแนนรวมเมื่อส่งคำตอบ -->
+                    <div class="bg-brandNavy text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-brandGold/50 flex flex-col md:flex-row items-center justify-between gap-6 page-fade">
+                        <div class="space-y-2 text-center md:text-left">
+                            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-heading font-bold ${badgeColor}">${badgeText}</span>
+                            <h2 class="font-heading font-bold text-2xl sm:text-3xl">คะแนนรวมของคุณ : <span class="text-brandGoldLight">${score}</span> / ${totalQuestions} คะแนน</h2>
+                            <p class="text-sm text-slate-300">ตรวจสอบคำอธิบายเฉลยละเอียดรายข้อได้ที่ด้านล่าง</p>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-6 py-3 rounded-full btn-gold-pill font-heading font-bold text-sm shrink-0">
+                            ทำแบบทดสอบใหม่อีกครั้ง
+                        </button>
+                    </div>
+                    ` : ''}
+
+                    <!-- รายการคำถามทั้ง 8 ข้อ -->
+                    <div class="space-y-6">
+                        ${QUIZ_QUESTIONS.map((q, qIdx) => {
+                            const userAnswer = appState.quizAnswers[qIdx];
+                            const isCorrect = userAnswer === q.correctIndex;
+
+                            return `
+                            <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border ${appState.quizSubmitted ? (isCorrect ? 'border-emerald-500' : 'border-rose-400') : 'border-brandBorder'} space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="px-3 py-1 rounded-full bg-brandNavy text-brandGoldLight text-xs font-heading font-bold">ข้อที่ ${q.id}</span>
+                                        <span class="px-3 py-1 rounded-full ${q.isScenario ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-brandCream text-slate-700'} text-xs font-semibold">${q.category}</span>
+                                    </div>
+                                    ${appState.quizSubmitted ? `
+                                        <span class="text-xs font-heading font-bold px-3 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                            ${isCorrect ? '✓ ตอบถูกต้อง (+1 คะแนน)' : '✕ ตอบไม่ถูกต้อง'}
+                                        </span>
+                                    ` : ''}
+                                </div>
+
+                                <h3 class="font-heading font-bold text-base sm:text-lg text-brandCharcoal leading-relaxed">${q.question}</h3>
+
+                                <div class="space-y-2.5">
+                                    ${q.options.map((opt, optIdx) => {
+                                        let optionClass = 'border-brandBorder hover:border-brandGold hover:bg-brandCream/60';
+                                        let indicator = `<span class="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${['ก', 'ข', 'ค', 'ง'][optIdx]}</span>`;
+
+                                        if (!appState.quizSubmitted) {
+                                            if (userAnswer === optIdx) {
+                                                optionClass = 'border-brandGold bg-amber-50/90 ring-1 ring-brandGold';
+                                                indicator = `<span class="w-6 h-6 rounded-full bg-brandGold text-brandNavy flex items-center justify-center text-xs font-bold shrink-0">${['ก', 'ข', 'ค', 'ง'][optIdx]}</span>`;
+                                            }
+                                        } else {
+                                            if (optIdx === q.correctIndex) {
+                                                optionClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium';
+                                                indicator = `<span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>`;
+                                            } else if (userAnswer === optIdx && optIdx !== q.correctIndex) {
+                                                optionClass = 'border-rose-400 bg-rose-50 text-rose-950';
+                                                indicator = `<span class="w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs font-bold shrink-0">✕</span>`;
+                                            } else {
+                                                optionClass = 'border-brandBorder opacity-60';
+                                            }
+                                        }
+
+                                        return `
+                                        <button type="button" ${appState.quizSubmitted ? 'disabled' : ''} onclick="selectQuizOption(${qIdx}, ${optIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-start space-x-3 ${optionClass}">
+                                            ${indicator}
+                                            <span class="text-sm sm:text-base leading-relaxed">${opt}</span>
+                                        </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+
+                                ${appState.quizSubmitted ? `
+                                <div class="p-4 rounded-2xl bg-brandCream border border-brandGold/40 text-sm space-y-1">
+                                    <span class="font-heading font-bold text-brandNavy block">💡 คำอธิบายเฉลยรายข้อ:</span>
+                                    <p class="text-slate-700 leading-relaxed">${q.explanation}</p>
+                                </div>
+                                ` : ''}
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- ปุ่มส่งคำตอบ -->
+                    ${!appState.quizSubmitted ? `
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-brandGold/50 shadow-sm">
+                        <p class="text-sm text-slate-600">กรุณาเลือกคำตอบให้ครบทั้ง 8 ข้อก่อนกดส่งเพื่อตรวจคะแนนและดูเฉลยละเอียดรายข้อ</p>
+                        <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-full btn-gold-pill font-heading font-bold text-sm">
+                            ส่งคำตอบและตรวจคะแนน
+                        </button>
+                    </div>
+                    ` : ''}
+                </div>
+            </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * 7. หน้าแหล่งอ้างอิงและผู้จัดทำ (#/about) — รวม Visual Brand Direction & คณะผู้จัดทำ
+         * =====================================================================
+         */
+        function renderAboutPage() {
+            const references = [
+                {
+                    type: 'แหล่งอ้างอิงทางการ (หน่วยงานรัฐ)',
+                    title: 'ประมวลกฎหมายแพ่งและพาณิชย์ บรรพ 6 ว่าด้วยมรดก (มาตรา 1599 - 1755)',
+                    org: 'สำนักงานคณะกรรมการกฤษฎีกา',
+                    url: 'https://www.krisdika.go.th/'
+                },
+                {
+                    type: 'แหล่งอ้างอิงทางการ (หน่วยงานรัฐ)',
+                    title: 'พระราชบัญญัติว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และที่แก้ไขเพิ่มเติม (ข้อยกเว้นเรื่องครอบครัวและมรดก)',
+                    org: 'สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)',
+                    url: 'https://www.etda.or.th/'
+                },
+                {
+                    type: 'แหล่งอ้างอิงทางการ (หน่วยงานรัฐ)',
+                    title: 'พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) และแนวปฏิบัติการคุ้มครองข้อมูลส่วนบุคคล',
+                    org: 'สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (สคส. / PDPC)',
+                    url: 'https://www.pdpc.or.th/'
+                },
+                {
+                    type: 'แหล่งอ้างอิงทางการ (หน่วยงานรัฐ)',
+                    title: 'คู่มือประชาชนเรื่องการจัดการมรดก การทำพินัยกรรม และการยื่นคำร้องขอตั้งผู้จัดการมรดก',
+                    org: 'สำนักงานกิจการยุติธรรม กระทรวงยุติธรรม',
+                    url: 'https://www.moj.go.th/'
+                },
+                {
+                    type: 'แหล่งอ้างอิงด้านความปลอดภัยไซเบอร์ (หน่วยงานรัฐ)',
+                    title: 'แนวทางการเก็บรักษารหัสผ่าน การยืนยันตัวตนแบบสองชั้น (2FA) และการป้องกันภัยฟิชชิ่ง',
+                    org: 'สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ (สกมช. / NCSA)',
+                    url: 'https://www.ncsa.or.th/'
+                }
+            ];
+
+            return `
+            <div class="page-fade bg-brandCream">
+                ${renderSubpageHero(
+                    'ข้อมูลโครงการ แหล่งอ้างอิง และแนวทางการออกแบบระบบ',
+                    'แหล่งอ้างอิง เครดิตสื่อ Visual Brand Direction และคณะผู้จัดทำ',
+                    'รวบรวมแหล่งอ้างอิงทางการจากหน่วยงานภาครัฐ ระบบการออกแบบ (Visual Brand Direction) และข้อมูลคณะผู้จัดทำโครงการ'
+                )}
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+                    
+                    <!-- ข้อมูลคณะผู้จัดทำโครงการ -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandGold/50 space-y-6">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <div>
+                                <h2 class="font-heading font-bold text-xl sm:text-2xl text-brandNavy">คณะผู้จัดทำโครงการ</h2>
+                                <p class="text-sm text-slate-600">รายวิชา กฎหมาย จริยธรรมและการจัดการความปลอดภัยของข้อมูลทางดิจิทัล</p>
+                            </div>
+                            <span class="px-4 py-1.5 rounded-full bg-brandNavy text-brandGoldLight text-xs font-heading font-semibold">โครงการ: พินัยกรรมเข้าใจง่าย (Wills Made Easy)</span>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6 bg-brandCream p-6 rounded-2xl border border-amber-200/80">
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="text-xs font-semibold text-slate-500 block">ชื่อเว็บแอปพลิเคชัน / โครงการ:</span>
+                                    <p class="font-heading font-bold text-brandNavy text-lg">พินัยกรรมเข้าใจง่าย (Wills Made Easy)</p>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-semibold text-slate-500 block mb-2">รายชื่อผู้จัดทำ:</span>
+                                    <ul class="space-y-2.5">
+                                        <li class="flex items-center space-x-3 bg-white px-4 py-3 rounded-2xl border border-brandGold/40 shadow-xs">
+                                            <span class="w-7 h-7 rounded-full bg-brandNavy text-brandGoldLight text-xs font-bold flex items-center justify-center">1</span>
+                                            <span class="font-heading font-semibold text-brandNavy text-base">${escapeHTML(appState.authorInfo.author1)}</span>
+                                        </li>
+                                        <li class="flex items-center space-x-3 bg-white px-4 py-3 rounded-2xl border border-brandGold/40 shadow-xs">
+                                            <span class="w-7 h-7 rounded-full bg-brandNavy text-brandGoldLight text-xs font-bold flex items-center justify-center">2</span>
+                                            <span class="font-heading font-semibold text-brandNavy text-base">${escapeHTML(appState.authorInfo.author2)}</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-semibold text-slate-500 block">วันกำหนดส่ง:</span>
+                                    <p class="font-medium text-brandNavy text-sm mt-0.5">${escapeHTML(appState.authorInfo.dueDate)}</p>
+                                </div>
+                            </div>
+
+                            <!-- ฟอร์มแก้ไขวันกำหนดส่ง -->
+                            <form onsubmit="saveDueDateInfo(event)" class="space-y-3 border-t md:border-t-0 md:border-l border-amber-200 pt-4 md:pt-0 md:pl-6 flex flex-col justify-center">
+                                <p class="font-heading font-bold text-sm text-brandNavy">ตั้งค่าวันกำหนดส่งใบงาน:</p>
+                                <p class="text-xs text-slate-600">สามารถปรับแก้ไขวันที่กำหนดส่งงานให้ตรงกับตารางเรียนได้ทันที</p>
+                                <div>
+                                    <label for="input-due-date" class="block text-xs font-semibold text-slate-700 mb-1">วันกำหนดส่ง</label>
+                                    <input id="input-due-date" type="text" value="${escapeHTML(appState.authorInfo.dueDate)}" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brandGold">
+                                </div>
+                                <button type="submit" class="self-start px-5 py-2.5 rounded-full btn-gold-pill text-xs font-heading font-bold">
+                                    บันทึกวันกำหนดส่ง
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Visual Brand Direction — Wills Made Easy (เก็บไว้เป็นหลักการทำเว็บตามที่ผู้ใช้ต้องการ) -->
+                    <section class="bg-brandNavy text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-brandGold/40 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brandGold/25 pb-4">
+                            <div>
+                                <span class="text-xs font-serif-display italic text-brandGoldLight">Visual Brand Direction</span>
+                                <h2 class="font-heading font-bold text-xl sm:text-2xl text-white">หลักการออกแบบและอัตลักษณ์ของเว็บไซต์ (Wills Made Easy)</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-brandSlate/60 border border-brandGold/30 text-xs text-slate-200">Trusted</span>
+                                <span class="px-3 py-1 rounded-full bg-brandSlate/60 border border-brandGold/30 text-xs text-slate-200">Professional</span>
+                                <span class="px-3 py-1 rounded-full bg-brandSlate/60 border border-brandGold/30 text-xs text-slate-200">Approachable</span>
+                                <span class="px-3 py-1 rounded-full bg-brandSlate/60 border border-brandGold/30 text-xs text-slate-200">Elegant</span>
+                            </div>
+                        </div>
+
+                        <div class="grid lg:grid-cols-12 gap-6">
+                            <!-- Color Palette 6 สี -->
+                            <div class="lg:col-span-7 space-y-3">
+                                <h3 class="font-heading font-semibold text-sm text-brandGoldLight">Color Palette (ระบบสีหลักของแบรนด์)</h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                    <div class="navy-glass-card rounded-2xl p-3 flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-full bg-[#0B1B3B] border-2 border-brandGold shrink-0"></div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Navy Blue</p>
+                                            <p class="text-[11px] font-mono text-brandGoldLight">#0B1B3B (Primary)</p>
+                                        </div>
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-3 flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-full bg-[#D4AF37] border-2 border-white shrink-0"></div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Gold</p>
+                                            <p class="text-[11px] font-mono text-brandGoldLight">#D4AF37 (Accent)</p>
+                                        </div>
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-3 flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-full bg-[#F8F6F0] border-2 border-brandGold shrink-0"></div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Cream</p>
+                                            <p class="text-[11px] font-mono text-brandGoldLight">#F8F6F0 (Bg)</p>
+                                        </div>
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-3 flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-full bg-[#2F3E5C] border-2 border-slate-400 shrink-0"></div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Slate</p>
+                                            <p class="text-[11px] font-mono text-slate-300">#2F3E5C (Card)</p>
+                                        </div>
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-3 flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-full bg-[#1A1A1A] border-2 border-slate-400 shrink-0"></div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Charcoal</p>
+                                            <p class="text-[11px] font-mono text-slate-300">#1A1A1A (Text)</p>
+                                        </div>
+                                    </div>
+                                    <div class="navy-glass-card rounded-2xl p-3 flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-full bg-[#E5E7EB] border-2 border-slate-400 shrink-0"></div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">Soft Gray</p>
+                                            <p class="text-[11px] font-mono text-slate-300">#E5E7EB (Border)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Typography & Brand Concept -->
+                            <div class="lg:col-span-5 space-y-3">
+                                <h3 class="font-heading font-semibold text-sm text-brandGoldLight">Typography & Brand Concept</h3>
+                                <div class="navy-glass-card rounded-2xl p-4 space-y-3">
+                                    <p class="text-xs text-slate-200 leading-relaxed">
+                                        <strong>Brand Concept:</strong> ให้ความรู้เรื่องพินัยกรรม มรดก และสิทธิของทายาท ผ่านเว็บไซต์ที่ทันสมัย น่าเชื่อถือ และเข้าใจง่าย
+                                    </p>
+                                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brandGold/20 text-center">
+                                        <div>
+                                            <p class="font-serif-display text-2xl text-brandGoldLight">Aa</p>
+                                            <p class="text-[11px] text-white font-medium">Playfair Display</p>
+                                            <p class="text-[10px] text-slate-400">Headlines</p>
+                                        </div>
+                                        <div>
+                                            <p class="font-heading text-2xl text-brandGoldLight">Aa</p>
+                                            <p class="text-[11px] text-white font-medium">Prompt</p>
+                                            <p class="text-[10px] text-slate-400">Thai Headings</p>
+                                        </div>
+                                        <div>
+                                            <p class="font-sans text-2xl text-brandGoldLight">Aa</p>
+                                            <p class="text-[11px] text-white font-medium">IBM Plex Sans Thai</p>
+                                            <p class="text-[10px] text-slate-400">Body Text</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- แหล่งอ้างอิง 5 แหล่ง -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandBorder space-y-5">
+                        <div>
+                            <h2 class="font-heading font-bold text-xl text-brandNavy">แหล่งอ้างอิงข้อมูล (5 แหล่งข้อมูลหลัก)</h2>
+                            <p class="text-sm text-slate-600">อ้างอิงจากหน่วยงานภาครัฐและองค์กรด้านกฎหมายและความปลอดภัยไซเบอร์ของประเทศไทย</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            ${references.map((ref, index) => `
+                            <div class="p-4 rounded-2xl bg-brandCream border border-amber-200/70 hover:border-brandGold transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="space-y-1">
+                                    <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-heading font-semibold bg-brandNavy text-brandGoldLight">${ref.type}</span>
+                                    <h3 class="font-heading font-bold text-brandNavy text-sm sm:text-base">${index + 1}. ${ref.title}</h3>
+                                    <p class="text-xs text-slate-600">หน่วยงาน: <strong>${ref.org}</strong></p>
+                                </div>
+                                <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-white border border-brandGold/60 hover:bg-brandGold hover:text-brandNavy text-brandNavy text-xs font-heading font-semibold shrink-0 transition">
+                                    <span>เปิดเว็บไซต์อ้างอิง</span>
+                                    <svg class="w-3.5 h-3.5 ml-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </a>
+                            </div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- เครดิตสื่อและเครื่องมือพัฒนา -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-brandBorder space-y-3">
+                        <h2 class="font-heading font-bold text-lg text-brandNavy">เครดิตสื่อและเครื่องมือที่ใช้ในการพัฒนา</h2>
+                        <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+                            <li><strong>แบบอักษร (Typography):</strong> Playfair Display, Prompt และ IBM Plex Sans Thai จาก Google Fonts (SIL Open Font License)</li>
+                            <li><strong>ภาพประกอบบรรยากาศ (Imagery):</strong> ภาพถ่ายลิขสิทธิ์เสรีจาก Unsplash (Unsplash License) พร้อมระบบภาพสำรองอัตโนมัติ</li>
+                            <li><strong>ไอคอนและเส้นคลื่นเวกเตอร์ (Iconography & Golden Waves):</strong> ออกแบบด้วย Inline SVG และ Heroicons</li>
+                            <li><strong>สถาปัตยกรรมเว็บแอปพลิเคชัน:</strong> Single-Page Application (SPA) ด้วย HTML5, Tailwind CSS, Vanilla JavaScript และระบบ URL Hash Routing</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * CONTROLLERS, SEARCH MODAL, ROUTING & EVENT LISTENERS
+         * =====================================================================
+         */
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toastBox || !toastMsg) return;
+
+            toastMsg.textContent = message;
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // ฟังก์ชันค้นหาในเว็บไซต์ (Search Modal)
+        window.openSearchModal = function() {
+            const modal = document.getElementById('search-modal');
+            const input = document.getElementById('search-input');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            handleSearchInput('');
+            setTimeout(() => input && input.focus(), 50);
+        };
+
+        window.closeSearchModal = function() {
+            const modal = document.getElementById('search-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.handleSearchInput = function(query) {
+            const resultsContainer = document.getElementById('search-results');
+            if (!resultsContainer) return;
+
+            const q = (query || '').trim().toLowerCase();
+            const filtered = SEARCH_INDEX.filter(item =>
+                item.title.toLowerCase().includes(q) ||
+                item.desc.toLowerCase().includes(q) ||
+                item.tag.toLowerCase().includes(q)
+            );
+
+            if (filtered.length === 0) {
+                resultsContainer.innerHTML = `<p class="text-center text-slate-400 text-sm py-6">ไม่พบหัวข้อที่ตรงกับ "${escapeHTML(query)}"</p>`;
+                return;
+            }
+
+            resultsContainer.innerHTML = filtered.map(item => `
+                <a href="${item.route}" onclick="closeSearchModal()" class="block p-3.5 rounded-2xl bg-brandSlate/35 hover:bg-brandSlate/60 border border-brandGold/25 transition">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-heading font-semibold text-sm text-brandGoldLight">${item.title}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-brandGold/20 text-brandGold text-[11px] shrink-0">${item.tag}</span>
+                    </div>
+                    <p class="text-xs text-slate-300">${item.desc}</p>
+                </a>
+            `).join('');
+        };
+
+        // ควบคุมแท็บจริยธรรม
+        window.setEthicsTab = function(issueNum, tabName) {
+            if (issueNum === 1) appState.ethicsIssue1Tab = tabName;
+            if (issueNum === 2) appState.ethicsIssue2Tab = tabName;
+            renderCurrentRoute(false);
+        };
+
+        // ควบคุมการตัดสินใจในกรณีศึกษา
+        window.setCaseDecision = function(decision) {
+            appState.caseDecision = decision;
+            renderCurrentRoute(false);
+            showToast('บันทึกการตัดสินใจของคุณแล้ว ดูผลลัพธ์ด้านล่าง');
+        };
+
+        // ควบคุมแบบทดสอบ
+        window.selectQuizOption = function(questionIndex, optionIndex) {
+            if (appState.quizSubmitted) return;
+            appState.quizAnswers[questionIndex] = optionIndex;
+            renderCurrentRoute(false);
+        };
+
+        window.submitQuiz = function() {
+            const total = QUIZ_QUESTIONS.length;
+            const answered = Object.keys(appState.quizAnswers).length;
+            if (answered < total) {
+                showToast(`กรุณาตอบคำถามให้ครบทั้ง ${total} ข้อ (ยังขาดอีก ${total - answered} ข้อ)`);
+                return;
+            }
+            appState.quizSubmitted = true;
+            renderCurrentRoute(true);
+            showToast('ตรวจคำตอบเรียบร้อยแล้ว!');
+        };
+
+        window.resetQuiz = function() {
+            appState.quizAnswers = {};
+            appState.quizSubmitted = false;
+            renderCurrentRoute(true);
+            showToast('เริ่มทำแบบทดสอบใหม่');
+        };
+
+        // บันทึกวันกำหนดส่ง
+        window.saveDueDateInfo = function(event) {
+            event.preventDefault();
+            const input = document.getElementById('input-due-date');
+            if (!input) return;
+            appState.authorInfo.dueDate = input.value.trim();
+            try {
+                localStorage.setItem('wills_made_easy_meta', JSON.stringify({ dueDate: appState.authorInfo.dueDate }));
+            } catch (e) {}
+            updateFooterMeta();
+            renderCurrentRoute(false);
+            showToast('บันทึกวันกำหนดส่งเรียบร้อยแล้ว');
+        };
+
+        function updateFooterMeta() {
+            const dueEl = document.getElementById('footer-duedate');
+            if (dueEl) {
+                dueEl.textContent = `วันกำหนดส่ง: ${appState.authorInfo.dueDate}`;
+            }
+        }
+
+        // ระบบ Routing
+        function getCurrentRouteIndex() {
+            const hash = window.location.hash || '#/home';
+            const index = ROUTES.findIndex(r => r.path === hash);
+            return index !== -1 ? index : 0;
+        }
+
+        function renderNavigation(activeIndex) {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const progressBar = document.getElementById('route-progress');
+
+            if (desktopNav) {
+                desktopNav.innerHTML = ROUTES.map((route, idx) => {
+                    const isActive = idx === activeIndex;
+                    return `
+                    <a href="${route.path}" class="px-3 py-2 rounded-full text-xs xl:text-sm font-heading font-medium transition-all ${
+                        isActive
+                        ? 'bg-brandGold/20 text-brandGoldLight border border-brandGold/60 font-semibold'
+                        : 'text-slate-200 hover:text-brandGoldLight hover:bg-brandSlate/40'
+                    }">
+                        ${route.shortLabel}
+                    </a>
+                    `;
+                }).join('');
+            }
+
+            if (mobileMenu) {
+                mobileMenu.innerHTML = ROUTES.map((route, idx) => {
+                    const isActive = idx === activeIndex;
+                    return `
+                    <a href="${route.path}" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-heading font-medium transition ${
+                        isActive
+                        ? 'bg-brandGold text-brandNavy font-bold'
+                        : 'text-slate-200 hover:text-white hover:bg-brandSlate/50'
+                    }">
+                        ${idx + 1}. ${route.label}
+                    </a>
+                    `;
+                }).join('');
+            }
+
+            const percentage = Math.round(((activeIndex + 1) / ROUTES.length) * 100);
+            if (progressBar) {
+                progressBar.style.width = `${percentage}%`;
+            }
+        }
+
+        function renderCurrentRoute(scrollToTop = true) {
+            try {
+                if (!window.location.hash) {
+                    window.history.replaceState(null, '', '#/home');
+                }
+
+                const activeIndex = getCurrentRouteIndex();
+                const currentRoute = ROUTES[activeIndex];
+                const appContainer = document.getElementById('app-content');
+
+                renderNavigation(activeIndex);
+
+                if (appContainer) {
+                    switch (currentRoute.id) {
+                        case 'home':
+                            appContainer.innerHTML = renderHomePage();
+                            break;
+                        case 'law':
+                            appContainer.innerHTML = renderLawPage();
+                            break;
+                        case 'ethics':
+                            appContainer.innerHTML = renderEthicsPage();
+                            break;
+                        case 'security':
+                            appContainer.innerHTML = renderSecurityPage();
+                            break;
+                        case 'casestudy':
+                            appContainer.innerHTML = renderCaseStudyPage();
+                            break;
+                        case 'quiz':
+                            appContainer.innerHTML = renderQuizPage();
+                            break;
+                        case 'about':
+                            appContainer.innerHTML = renderAboutPage();
+                            break;
+                        default:
+                            appContainer.innerHTML = renderHomePage();
+                    }
+                }
+
+                if (scrollToTop) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } catch (error) {
+                console.error('Routing Error:', error);
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const btn = document.getElementById('mobile-menu-btn');
+
+            if (!mobileMenu) return;
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                closeMobileMenu();
+            }
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const btn = document.getElementById('mobile-menu-btn');
+
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+            if (openIcon) openIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileBtn) mobileBtn.addEventListener('click', toggleMobileMenu);
+
+            // ปิด Search Modal เมื่อกด ESC หรือคลิกพื้นหลัง
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeSearchModal();
+            });
+            const searchModal = document.getElementById('search-modal');
+            if (searchModal) {
+                searchModal.addEventListener('click', (e) => {
+                    if (e.target === searchModal) closeSearchModal();
+                });
+            }
+
+            updateFooterMeta();
+            renderCurrentRoute(false);
+        });
+
+        window.addEventListener('hashchange', () => {
+            renderCurrentRoute(true);
+        });
+    </script>
+</body>
+</html>
